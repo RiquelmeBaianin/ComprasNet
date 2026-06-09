@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Avisos de Chamamento Público | Comprasnet.BA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --azul: #003087;
+    --azul-vivo: #0050C8;
+    --azul-profundo: #052E65;
+    --vermelho: #C8102E;
+    --verde: #00A878;
+    --laranja: #F59E0B;
+    --branco: #FFFFFF;
+    --fundo: #F3F6FA;
+    --cartao: #FFFFFF;
+    --linha: #D9E2EF;
+    --texto: #0E1B35;
+    --texto-suave: #5C6B84;
+    --sombra: 0 16px 38px rgba(8, 31, 68, 0.12);
+    --raio: 12px;
+    font-family: 'Inter', Arial, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--fundo);
+    color: var(--texto);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  body.tema-escuro {
+    --azul: #61A0FF;
+    --azul-vivo: #88BAFF;
+    --azul-profundo: #071326;
+    --vermelho: #FF6074;
+    --verde: #33D69F;
+    --laranja: #FBC35F;
+    --branco: #111827;
+    --fundo: #070B12;
+    --cartao: #111827;
+    --linha: #2A3547;
+    --texto: #F5F8FC;
+    --texto-suave: #B9C5D8;
+    --sombra: 0 16px 38px rgba(0, 0, 0, 0.35);
+  }
+
+  a { color: inherit; }
+  button, input, select { font: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid rgba(0,80,200,0.28); outline-offset: 2px; }
+
+  .barra-governo {
+    background: var(--azul-profundo);
+    color: rgba(255,255,255,0.86);
+    font-size: 12px;
+  }
+
+  .barra-governo__inner,
+  .header__inner,
+  .nav-principal__inner,
+  .footer__inner {
+    width: min(1280px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .barra-governo__inner {
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .barra-governo__links,
+  .barra-governo__direita {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .barra-governo__links {
+    list-style: none;
+  }
+
+  .barra-governo__links a {
+    color: rgba(255,255,255,0.82);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .barra-governo__links a:hover {
+    color: #fff;
+  }
+
+  .relogio-topo {
+    color: rgba(255,255,255,0.72);
+    font-family: 'Sora', sans-serif;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .btn-acesso-restrito {
+    min-height: 28px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 5px;
+    background: var(--vermelho);
+    color: #fff;
+    padding: 0 12px;
+    text-decoration: none;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    background: var(--cartao);
+    border-bottom: 3px solid var(--vermelho);
+    box-shadow: 0 2px 20px rgba(0,48,135,0.08);
+  }
+
+  .header__inner {
+    min-height: 88px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .header__brasao {
+    height: 54px;
+    width: auto;
+    flex: 0 0 auto;
+  }
+
+  .header__divider {
+    width: 2px;
+    height: 40px;
+    background: var(--linha);
+    flex: 0 0 auto;
+  }
+
+  .header__logo-area {
+    color: var(--texto);
+    text-decoration: none;
+    flex: 0 0 auto;
+  }
+
+  .header__logo-nome {
+    font-family: 'Sora', sans-serif;
+    color: var(--azul);
+    font-size: 25px;
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+  }
+
+  .header__logo-nome span {
+    color: var(--vermelho);
+  }
+
+  .header__logo-subtitulo {
+    color: var(--texto-suave);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .header__search {
+    flex: 1;
+    max-width: 480px;
+    margin-left: auto;
+  }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    background: var(--fundo);
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .search-box input {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    border: 0;
+    outline: 0;
+    padding: 0 14px;
+    background: transparent;
+    color: var(--texto);
+  }
+
+  .search-box button {
+    min-height: 42px;
+    border: 0;
+    background: var(--azul);
+    color: #fff;
+    padding: 0 16px;
+    font-weight: 900;
+  }
+
+  .nav-principal {
+    background: var(--azul);
+    position: relative;
+    z-index: 90;
+    overflow: visible;
+  }
+
+  .nav-principal__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: stretch;
+    padding: 0 24px;
+    overflow: visible;
+  }
+
+  .nav-item {
+    position: relative;
+    flex: 0 0 auto;
+  }
+
+  .nav-item__link {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: rgba(255,255,255,0.88);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 14px 15px;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    font-family: 'Sora', sans-serif;
+  }
+
+  .nav-item:hover > .nav-item__link,
+  .nav-item__link:focus {
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    border-bottom-color: var(--laranja);
+  }
+
+  .nav-item__link svg {
+    width: 10px;
+    height: 10px;
+    opacity: 0.7;
+  }
+
+  .nav-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--cartao);
+    border: 1px solid var(--linha);
+    border-top: 3px solid var(--vermelho);
+    border-radius: 0 0 10px 10px;
+    min-width: 230px;
+    box-shadow: 0 12px 32px rgba(0,48,135,0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.18s, transform 0.18s, visibility 0.18s;
+    z-index: 200;
+    padding: 8px 0;
+  }
+
+  .nav-item:hover .nav-dropdown,
+  .nav-item:focus-within .nav-dropdown,
+  .nav-item.menu-aberto .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-dropdown__header {
+    padding: 6px 18px 4px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--texto-suave);
+  }
+
+  .nav-dropdown a {
+    display: block;
+    padding: 9px 18px;
+    color: var(--texto);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: background 0.12s, color 0.12s;
+    border-left: 3px solid transparent;
+  }
+
+  .nav-dropdown a:hover {
+    background: var(--fundo);
+    color: var(--azul);
+    border-left-color: var(--azul-vivo);
+  }
+
+  .nav-dropdown hr {
+    border: none;
+    border-top: 1px solid var(--linha);
+    margin: 6px 0;
+  }
+
+  .subhero {
+    background:
+      radial-gradient(circle at 8% 20%, rgba(255,255,255,.18), transparent 28%),
+      linear-gradient(135deg, var(--azul-profundo), var(--azul));
+    color: #fff;
+    padding: 34px 0;
+  }
+
+  .subhero__inner {
+    width: min(1280px, calc(100% - 48px));
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 270px;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .subhero h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+  }
+
+  .subhero h1 span {
+    color: var(--laranja);
+  }
+
+  .subhero p {
+    max-width: 780px;
+    color: rgba(255,255,255,.82);
+    font-size: 15px;
+  }
+
+  .participacao--subhero {
+    background: rgba(255,255,255,.12);
+    border-color: rgba(255,255,255,.22);
+    color: #fff;
+    box-shadow: none;
+  }
+
+  .participacao--subhero strong,
+  .participacao--subhero span {
+    color: #fff;
+  }
+
+  .pagina {
+    width: min(1220px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 28px 0 48px;
+  }
+
+  .btn-tema {
+    min-height: 38px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 5px;
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    padding: 0 12px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .cabecalho {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 270px;
+    align-items: start;
+    gap: 22px;
+    margin-bottom: 22px;
+  }
+
+  .titulo-area h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.05;
+    color: var(--azul);
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+  }
+
+  .titulo-area h1 span { color: var(--vermelho); }
+  .titulo-area p { color: var(--texto-suave); font-size: 15px; }
+
+  .participacao {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    align-items: center;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    background: var(--cartao);
+    padding: 14px;
+    box-shadow: 0 8px 20px rgba(8,31,68,0.06);
+  }
+
+  .participacao__icone {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: #FFF3D7;
+    color: #B26400;
+    font-weight: 900;
+  }
+
+  body.tema-escuro .participacao__icone { background: #2B210B; color: var(--laranja); }
+  .participacao strong { display: block; font-size: 12px; color: var(--azul); text-transform: uppercase; letter-spacing: .08em; }
+  .participacao span { display: block; font-size: 12px; color: var(--texto-suave); }
+
+  .filtros {
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    background: var(--cartao);
+    box-shadow: 0 10px 28px rgba(8,31,68,0.08);
+    padding: 14px;
+    margin-bottom: 22px;
+  }
+
+  .filtros__linha {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(220px, 330px) auto auto;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .campo {
+    min-height: 46px;
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+    background: var(--fundo);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+  }
+
+  .campo svg { width: 18px; height: 18px; color: var(--azul); flex: 0 0 auto; }
+  .campo input, .campo select {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    color: var(--texto);
+    background: transparent;
+  }
+
+  .botao {
+    min-height: 46px;
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+    background: var(--cartao);
+    color: var(--azul);
+    padding: 0 14px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .botao--azul { background: var(--azul); border-color: var(--azul); color: #fff; }
+  .botao--vermelho { background: var(--vermelho); border-color: var(--vermelho); color: #fff; }
+  .botao svg { width: 18px; height: 18px; }
+
+  .view-toggle {
+    display: inline-flex;
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .view-toggle button {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    color: var(--azul);
+    background: var(--cartao);
+    display: grid;
+    place-items: center;
+  }
+
+  .view-toggle button.ativo { background: var(--azul); color: #fff; }
+
+  .avancados {
+    display: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--linha);
+  }
+
+  .avancados.aberto { display: grid; }
+
+  .contagem {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    padding: 0 14px;
+    border: 1px solid var(--linha);
+    border-radius: 999px;
+    background: var(--cartao);
+    color: var(--texto);
+    font-weight: 800;
+    margin-bottom: 18px;
+  }
+
+  .contagem::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--verde);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .cards.lista { grid-template-columns: 1fr; }
+  .cards.lista .aviso-card {
+    grid-template-columns: 280px 1fr;
+    min-height: 220px;
+  }
+  .cards.lista .aviso-card__imagem { height: 100%; }
+
+  .aviso-card {
+    display: grid;
+    grid-template-rows: 154px 1fr;
+    border: 0;
+    border-radius: var(--raio);
+    background: var(--cartao);
+    color: var(--texto);
+    text-align: left;
+    box-shadow: var(--sombra);
+    overflow: hidden;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+
+  .aviso-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 46px rgba(8,31,68,0.18);
+  }
+
+  .aviso-card__imagem {
+    position: relative;
+    min-height: 154px;
+    background:
+      linear-gradient(180deg, rgba(5,46,101,0.08), rgba(5,46,101,0.86)),
+      var(--imagem) center/cover;
+  }
+
+  .aviso-card__badges {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    color: #fff;
+    background: var(--azul-vivo);
+    font-size: 10px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .badge--verde { background: var(--verde); }
+
+  .aviso-card__unidade {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .aviso-card__corpo {
+    padding: 18px 16px 16px;
+    display: grid;
+    gap: 12px;
+  }
+
+  .aviso-card h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: 17px;
+    line-height: 1.25;
+    color: var(--texto);
+  }
+
+  .aviso-card p {
+    color: var(--texto-suave);
+    font-size: 13px;
+  }
+
+  .meta {
+    display: grid;
+    gap: 6px;
+    color: var(--texto-suave);
+    font-size: 12px;
+  }
+
+  .meta span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .meta svg {
+    width: 15px;
+    height: 15px;
+    color: var(--vermelho);
+    flex: 0 0 auto;
+  }
+
+  .aviso-card__rodape {
+    border-top: 1px solid var(--linha);
+    padding-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--azul);
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .publicacao {
+    display: grid;
+    color: var(--texto-suave);
+    text-transform: uppercase;
+    font-size: 10px;
+  }
+
+  .publicacao strong { color: var(--texto); font-size: 11px; }
+
+  .vazio {
+    display: none;
+    border: 1px dashed var(--linha);
+    border-radius: var(--raio);
+    padding: 36px;
+    background: var(--cartao);
+    text-align: center;
+    color: var(--texto-suave);
+  }
+  .vazio.visivel { display: block; }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(4, 10, 20, 0.68);
+    backdrop-filter: blur(6px);
+  }
+
+  .modal-backdrop.aberto { display: flex; }
+
+  .modal {
+    width: min(900px, 100%);
+    max-height: min(92vh, 820px);
+    overflow: auto;
+    border-radius: 16px;
+    background: var(--cartao);
+    box-shadow: 0 30px 80px rgba(0,0,0,.36);
+  }
+
+  .modal__topo {
+    position: relative;
+    padding: 24px 64px 24px 28px;
+    background:
+      radial-gradient(circle at 82% 15%, rgba(255,255,255,.18), transparent 28%),
+      linear-gradient(135deg, var(--azul), #0755A5);
+    color: #fff;
+  }
+
+  .modal__tag {
+    display: inline-flex;
+    margin-bottom: 10px;
+    padding: 4px 9px;
+    border-radius: 4px;
+    background: rgba(255,255,255,.18);
+    font-family: 'Sora', sans-serif;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .modal__topo h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(22px, 3vw, 30px);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  .modal__unidade {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: rgba(255,255,255,.84);
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 12px;
+  }
+
+  .modal__fechar {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,.16);
+    color: #fff;
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  .modal__conteudo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 28px;
+    padding: 28px;
+  }
+
+  .modal h3 {
+    font-family: 'Sora', sans-serif;
+    color: var(--azul);
+    font-size: 14px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .descricao-box {
+    padding: 18px;
+    border: 1px solid var(--linha);
+    border-radius: 10px;
+    background: var(--fundo);
+    color: var(--texto-suave);
+    font-style: italic;
+    margin-bottom: 26px;
+  }
+
+  .tabela-wrap {
+    border: 1px solid var(--linha);
+    border-radius: 10px;
+    overflow: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+    background: var(--cartao);
+  }
+
+  th, td {
+    border-bottom: 1px solid var(--linha);
+    padding: 14px 12px;
+    font-size: 12px;
+    vertical-align: top;
+  }
+
+  th {
+    color: var(--texto-suave);
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 11px;
+    background: var(--fundo);
+  }
+
+  td strong { color: var(--azul); }
+
+  .modal__lateral {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+
+  .info-box {
+    border: 1px solid var(--linha);
+    border-radius: 12px;
+    background: var(--fundo);
+    padding: 18px;
+  }
+
+  .info-box h3 {
+    color: var(--texto-suave);
+    font-size: 11px;
+    margin-bottom: 14px;
+  }
+
+  .info-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .info-item svg {
+    width: 18px;
+    height: 18px;
+    color: var(--vermelho);
+  }
+
+  .info-item span {
+    display: block;
+    color: var(--texto-suave);
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .info-item strong {
+    display: block;
+    color: var(--texto);
+    font-size: 13px;
+  }
+
+  .link-original {
+    border: 1px solid #BBD5FF;
+    border-radius: 12px;
+    background: rgba(0,80,200,.08);
+    padding: 16px;
+    color: var(--azul);
+    text-decoration: none;
+    font-weight: 900;
+  }
+
+  .modal__rodape {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 16px 28px;
+    border-top: 1px solid var(--linha);
+    color: var(--texto-suave);
+    font-size: 11px;
+  }
+
+  .footer {
+    background: var(--azul-profundo);
+    color: #fff;
+    padding: 34px 0 22px;
+  }
+
+  .footer__grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 28px;
+    margin-bottom: 26px;
+  }
+
+  .footer__logo {
+    font-family: 'Sora', sans-serif;
+    color: #fff;
+    font-size: 23px;
+    font-weight: 900;
+    margin-bottom: 10px;
+  }
+
+  .footer__logo span {
+    color: var(--laranja);
+  }
+
+  .footer p,
+  .footer a {
+    color: rgba(255,255,255,.72);
+    font-size: 13px;
+  }
+
+  .footer a {
+    display: block;
+    text-decoration: none;
+    margin-bottom: 8px;
+  }
+
+  .footer a:hover {
+    color: #fff;
+  }
+
+  .footer__titulo {
+    font-family: 'Sora', sans-serif;
+    color: var(--laranja);
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    margin-bottom: 12px;
+  }
+
+  .footer__bottom {
+    border-top: 1px solid rgba(255,255,255,.14);
+    padding-top: 16px;
+    color: rgba(255,255,255,.52);
+    font-size: 12px;
+  }
+
+  @media (max-width: 980px) {
+    .subhero__inner,
+    .cabecalho,
+    .filtros__linha,
+    .avancados,
+    .modal__conteudo,
+    .footer__grid {
+      grid-template-columns: 1fr;
+    }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cards.lista .aviso-card { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 620px) {
+    .barra-governo__inner,
+    .header__inner,
+    .nav-principal__inner,
+    .footer__inner,
+    .subhero__inner {
+      width: min(100% - 24px, 1280px);
+    }
+    .barra-governo__links,
+    .header__search,
+    .header__divider,
+    .header__brasao {
+      display: none;
+    }
+    .barra-governo__inner,
+    .barra-governo__direita {
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .header__inner {
+      min-height: 72px;
+    }
+    .nav-principal {
+      top: auto;
+    }
+    .subhero {
+      padding: 26px 0;
+    }
+    .pagina { width: min(100% - 24px, 1220px); padding-top: 16px; }
+    .cards { grid-template-columns: 1fr; }
+    .filtros__linha { gap: 10px; }
+    .view-toggle { width: 100%; }
+    .view-toggle button { flex: 1; }
+    .modal-backdrop { padding: 10px; }
+    .modal__topo { padding: 20px 58px 20px 20px; }
+    .modal__conteudo, .modal__rodape { padding: 20px; }
+    .modal__rodape { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+  <div class="barra-governo">
+    <div class="barra-governo__inner">
+      <ul class="barra-governo__links">
+        <li><a href="http://www.bahia.ba.gov.br/node/3831">Sites do Governo</a></li>
+        <li><a href="http://www.transparencia.ba.gov.br/">Transparência</a></li>
+        <li><a href="http://www.ouvidoriageral.ba.gov.br">Ouvidoria Geral</a></li>
+        <li><a href="#">Acessibilidade</a></li>
+        <li><a href="https://www.ba.gov.br/comunicacao/lei-de-acesso-a-informacao">Acesso à Informação</a></li>
+      </ul>
+      <div class="barra-governo__direita">
+        <button class="btn-tema" id="btn-tema" type="button" aria-pressed="false" title="Alternar modo noturno">Modo noturno</button>
+        <span class="relogio-topo" id="relogio-topo">--</span>
+        <a href="comprasnet-ba-acesso-restrito.html" class="btn-acesso-restrito">Acesso Restrito</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="header__inner">
+      <a href="http://www.bahia.ba.gov.br/" aria-label="Governo do Estado da Bahia">
+        <img class="header__brasao"
+             src="https://comprasnet.ba.gov.br/sites/default/files/brasao-estado.png"
+             alt="Brasão do Estado da Bahia"
+             onerror="this.style.display='none'"/>
+      </a>
+      <div class="header__divider"></div>
+      <a class="header__logo-area" href="comprasnet-ba-redesign.html" aria-label="Página inicial do Comprasnet Bahia">
+        <div class="header__logo-nome">Comprasnet<span>.BA</span></div>
+        <div class="header__logo-subtitulo">Portal de Compras do Estado da Bahia</div>
+      </a>
+      <div class="header__search">
+        <div class="search-box">
+          <input type="text" placeholder="Buscar editais, fornecedores, licitações..."/>
+          <button type="button">Buscar</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-principal" role="navigation" aria-label="Menu principal">
+    <div class="nav-principal__inner">
+      <div class="nav-item">
+        <a href="/content/compra-eletr%C3%B4nica-apresenta%C3%A7%C3%A3o" class="nav-item__link">
+          🛒 Compra Eletrônica
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+        </a>
+        <div class="nav-dropdown">
+          <div class="nav-dropdown__header">Compra Eletrônica</div>
+          <a href="/inter/system/CompraEletronica/ComprasAtivasFormulario.asp">Compras Ativas</a>
+          <a href="/inter/system/CompraEletronica/ComprasemDisputaFormulario.asp">Compras em Disputa</a>
+          <a href="/inter/system/CompraEletronica/ResultadoFiltro.asp">Resultados</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/content/apresentacao-licitacao" class="nav-item__link">
+          ⚖️ Licitação
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+        </a>
+        <div class="nav-dropdown">
+          <div class="nav-dropdown__header">Licitação</div>
+          <a href="/inter/system/Licitacao/FormularioConsultaEdital.asp">Editais</a>
+          <a href="/inter/system/Licitacao/FormularioConsultaAcompanhamento.asp">Acompanhamentos</a>
+          <a href="/content/sessao-virtual">Sessão Virtual</a>
+          <a href="comprasnet-ba-chamamento-publico.html">Chamamento Público</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/content/apresentacao-fornecedores" class="nav-item__link">
+          🏢 Fornecedor
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+        </a>
+        <div class="nav-dropdown">
+          <div class="nav-dropdown__header">Fornecedor</div>
+          <a href="https://www.comprasnet.ba.gov.br/content/caf-digital-2">CAF Digital</a>
+          <a href="/inter/system/Fornecedor/ConsultaSolicitacoes.asp">Consulta de Solicitações</a>
+          <a href="/content/fornecedor">Documentação</a>
+          <a href="/inter/system/Fornecedor/FornecedorComPenalidade.asp">Fornecedores Sancionados</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/content/apresentacao-catalogo" class="nav-item__link">
+          📦 Catálogo
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+        </a>
+        <div class="nav-dropdown">
+          <div class="nav-dropdown__header">Catálogo</div>
+          <a href="/inter/system/catalogo/consultacatalogoformulario.asp">Consulta</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/content/apresenta%C3%A7%C3%A3o-2" class="nav-item__link">
+          💰 Banco de Preços
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+        </a>
+        <div class="nav-dropdown">
+          <div class="nav-dropdown__header">Banco de Preços</div>
+          <a href="/inter/system/catalogo/consultaitembancopreco.asp">Consulta</a>
+          <a href="/content/banco-de-pre%C3%A7os-1">Valor Referencial</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/content/compras" class="nav-item__link">
+          🗂️ Compras
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+        </a>
+        <div class="nav-dropdown">
+          <div class="nav-dropdown__header">Compras</div>
+          <a href="/inter/system/Compras/PlanejamentoCompras.asp">Planejamento</a>
+          <a href="/inter/system/compras/planocontratacaoanual.asp">Plano Anual</a>
+          <a href="/inter/system/compras/contratos.asp">Contratos</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/content/apresenta%C3%A7%C3%A3o-1" class="nav-item__link">
+          📋 Registro de Preços
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+        </a>
+        <div class="nav-dropdown">
+          <div class="nav-dropdown__header">Registro de Preços</div>
+          <a href="/inter/system/RegistroPreco/ConsultaItemRegistrado.asp">Itens Registrados</a>
+          <a href="/inter/system/RegistroPreco/LicitacaoItemRegistrado.asp">Acompanhamento</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/content/apresentacao-legislacao" class="nav-item__link">
+          📜 Legislação
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+        </a>
+        <div class="nav-dropdown">
+          <div class="nav-dropdown__header">Legislação</div>
+          <a href="https://www.comprasnet.ba.gov.br/content/lei">Leis Federais</a>
+          <a href="https://www.comprasnet.ba.gov.br/content/leis">Leis Estaduais</a>
+          <a href="https://www.comprasnet.ba.gov.br/content/decretos">Decretos</a>
+          <a href="https://www.comprasnet.ba.gov.br/content/legisla%C3%A7%C3%A3o">Portarias</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="subhero">
+    <div class="subhero__inner">
+      <div>
+        <h1>Avisos de <span>Chamamento Público</span></h1>
+        <p>Consulte oportunidades de fornecimento, prazos de participação e detalhes dos avisos publicados para órgãos do Estado da Bahia.</p>
+      </div>
+      <aside class="participacao participacao--subhero">
+        <div class="participacao__icone">i</div>
+        <div>
+          <strong>Participação</strong>
+          <span>Acompanhe os prazos, requisitos legais e documentos necessários.</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main class="pagina">
+    <section class="filtros" aria-label="Filtros de chamamento público">
+      <div class="filtros__linha">
+        <label class="campo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+          <input id="busca" type="search" placeholder="Buscar por objeto, número do aviso ou unidade..."/>
+        </label>
+        <label class="campo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18l-7 8v6l-4 2v-8z"></path></svg>
+          <select id="unidade">
+            <option value="todas">Todas as Unidades</option>
+          </select>
+        </label>
+        <button class="botao" id="btn-avancados" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"></path><path d="M1 14h6M9 8h6M17 16h6"></path></svg>
+          Filtros Avançados
+        </button>
+        <div class="view-toggle" aria-label="Modo de visualização">
+          <button id="grade" class="ativo" type="button" title="Ver em grade">▦</button>
+          <button id="lista" type="button" title="Ver em lista">☰</button>
+        </div>
+      </div>
+      <div class="avancados" id="avancados">
+        <label class="campo">
+          <select id="status">
+            <option value="todos">Todos os status</option>
+            <option value="Aberto">Abertos</option>
+            <option value="Encerrado">Encerrados</option>
+          </select>
+        </label>
+        <label class="campo">
+          <input id="data-inicio" type="date" aria-label="Data inicial"/>
+        </label>
+        <label class="campo">
+          <input id="data-fim" type="date" aria-label="Data final"/>
+        </label>
+      </div>
+    </section>
+
+    <div class="contagem" id="contagem">6 avisos encontrados</div>
+    <section class="cards" id="cards" aria-live="polite"></section>
+    <div class="vazio" id="vazio">Nenhum chamamento encontrado com os filtros selecionados.</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">Comprasnet<span>.BA</span></div>
+          <p>Portal de compras públicas do Estado da Bahia. Transparência, eficiência e acesso às oportunidades de contratação.</p>
+        </div>
+        <div>
+          <div class="footer__titulo">Compras</div>
+          <a href="/inter/system/CompraEletronica/ComprasAtivasFormulario.asp">Compras Ativas</a>
+          <a href="/inter/system/Licitacao/FormularioConsultaEdital.asp">Editais</a>
+          <a href="comprasnet-ba-chamamento-publico.html">Chamamento Público</a>
+        </div>
+        <div>
+          <div class="footer__titulo">Fornecedor</div>
+          <a href="https://www.comprasnet.ba.gov.br/content/caf-digital-2">CAF Digital</a>
+          <a href="/inter/system/Fornecedor/ConsultaSolicitacoes.asp">Consulta de Solicitações</a>
+          <a href="/content/fornecedor">Documentação</a>
+        </div>
+        <div>
+          <div class="footer__titulo">Institucional</div>
+          <a href="http://www.saeb.ba.gov.br/">SAEB</a>
+          <a href="http://www.transparencia.ba.gov.br/">Transparência</a>
+          <a href="http://www.ouvidoriageral.ba.gov.br">Ouvidoria Geral</a>
+        </div>
+      </div>
+      <div class="footer__bottom">© 2026 Comprasnet.BA · SAEB - Secretaria da Administração do Estado da Bahia.</div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <article class="modal">
+      <header class="modal__topo">
+        <span class="modal__tag" id="modal-aviso"></span>
+        <h2 id="modal-titulo"></h2>
+        <div class="modal__unidade" id="modal-unidade"></div>
+        <button class="modal__fechar" id="fechar-modal" type="button" aria-label="Fechar detalhes">×</button>
+      </header>
+      <div class="modal__conteudo">
+        <div>
+          <h3>Descrição do Objeto</h3>
+          <div class="descricao-box" id="modal-descricao"></div>
+
+          <h3>Descrição e Quantitativos</h3>
+          <div class="tabela-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Código SIMPAS</th>
+                  <th>Descrição</th>
+                  <th>UF</th>
+                  <th>Qtde.</th>
+                  <th>Preço Ref.</th>
+                </tr>
+              </thead>
+              <tbody id="modal-itens"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="modal__lateral">
+          <div class="info-box">
+            <h3>Informações Importantes</h3>
+            <div class="info-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+              <div><span>Data limite de propostas</span><strong id="modal-limite"></strong></div>
+            </div>
+            <div class="info-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <div><span>Local de entrega</span><strong id="modal-local"></strong></div>
+            </div>
+            <div class="info-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"></path><path d="m22 6-10 7L2 6"></path></svg>
+              <div><span>E-mail para contato</span><strong id="modal-email"></strong></div>
+            </div>
+            <a class="botao botao--vermelho" id="baixar" href="#" download>Baixar descritivo</a>
+            <button class="botao" type="button" onclick="window.print()">Imprimir aviso</button>
+          </div>
+          <a class="link-original" id="modal-link" href="#" target="_blank" rel="noreferrer">Abrir link original do portal</a>
+        </aside>
+      </div>
+      <footer class="modal__rodape">
+        <span id="modal-publicacao"></span>
+        <span>Órgão: Secretaria da Saúde do Estado da Bahia - SESAB</span>
+      </footer>
+    </article>
+  </div>
+
+<script>
+  const avisos = [
+    {
+      aviso: "Aviso 233/2026",
+      status: "Aberto",
+      unidade: "Laboratório Central Professor Gonçalo Moniz - LACEN-BA",
+      titulo: "Aquisição de kits diagnósticos para meningite pelo método de aglutinação em látex",
+      resumo: "Visa à aquisição de kits de diagnóstico para meningite para atendimento das demandas do LACEN-BA.",
+      limite: "28/05/2026",
+      publicacao: "22/05/2026",
+      local: "Laboratório Central Professor Gonçalo Moniz, Salvador - BA",
+      email: "compras.lacen@saude.ba.gov.br",
+      solicitados: "1 item solicitado",
+      imagem: "https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=900&q=80",
+      descricao: "O Laboratório Central Professor Gonçalo Moniz torna público que receberá propostas para aquisição de kits diagnósticos destinados ao atendimento das demandas laboratoriais de meningite.",
+      itens: [["1", "65.01.00.002112-0", "Kit diagnóstico para meningite pelo método de aglutinação em látex, com reagentes e controles.", "UN", "120", "Sob consulta"]]
+    },
+    {
+      aviso: "Aviso 042/2026",
+      status: "Aberto",
+      unidade: "Hospital Geral Roberto Santos - HGRS",
+      titulo: "Contratação de empresa especializada para aquisição de materiais laboratoriais",
+      resumo: "Aquisição de materiais laboratoriais diversos para suprimento do Hospital Geral Roberto Santos.",
+      limite: "25/05/2026",
+      publicacao: "22/05/2026",
+      local: "Hospital Geral Roberto Santos, Salvador - BA",
+      email: "compras.hgrs@saude.ba.gov.br",
+      solicitados: "1 item solicitado",
+      imagem: "https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=900&q=80",
+      descricao: "O Hospital Geral Roberto Santos solicita propostas de empresas especializadas para fornecimento de materiais laboratoriais diversos, observadas as especificações técnicas do descritivo.",
+      itens: [["1", "65.01.00.001801-6", "Material laboratorial para rotina hospitalar, acondicionado conforme normas sanitárias.", "UN", "300", "Sob consulta"]]
+    },
+    {
+      aviso: "Aviso 041/2026",
+      status: "Aberto",
+      unidade: "Hospital Geral Roberto Santos - HGRS",
+      titulo: "Contratação de empresa especializada para aquisição de tubos de coleta",
+      resumo: "Fornecimento de tubos de coleta de sangue por período de 12 meses.",
+      limite: "29/05/2026",
+      publicacao: "22/05/2026",
+      local: "Hospital Geral Roberto Santos, Salvador - BA",
+      email: "vanessa.cruz@saude.ba.gov.br",
+      solicitados: "1 item solicitado",
+      imagem: "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=80",
+      descricao: "Contratação para aquisição de tubos de coleta de sangue, com fornecimento programado para atender às unidades assistenciais durante 12 meses.",
+      itens: [["1", "65.01.00.001234-6", "Tubo de coleta de sangue a vácuo, tampa de segurança, volume padronizado.", "UN", "12.000", "Sob consulta"]]
+    },
+    {
+      aviso: "Aviso 015/2026",
+      status: "Aberto",
+      unidade: "Hospital Geral Ernesto Simões Filho",
+      titulo: "Aquisição de DISPENSA ELETRÔNICA (PDE) para torneira de 3 vias",
+      resumo: "Aquisição de torneira de 3 vias, dispositivo de fluxo e outros materiais médicos.",
+      limite: "26/05/2026",
+      publicacao: "21/05/2026",
+      local: "Hospital, situado à Praça Conselheiro João Alfredo, s/n - Pau Miúdo, Salvador - BA",
+      email: "vanessa.cruz@saude.ba.gov.br",
+      solicitados: "1 item solicitado",
+      imagem: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=900&q=80",
+      descricao: "O Hospital Geral Ernesto Simões Filho, fundamentado na Lei Federal 14.133/2024, torna público que receberá propostas objetivando a regular composição de preço para a realização de DISPENSA ELETRÔNICA (PDE).",
+      itens: [["1", "65.01.00.0012345-6", "Torneira de 3 vias, dispositivo de fluxo, equipo macrogotas para soro, tubos extensores flexíveis, de no mínimo 121 cm e 25 cm.", "UN", "300", "15,00"]]
+    },
+    {
+      aviso: "Aviso 071/2026",
+      status: "Aberto",
+      unidade: "Hospital Geral do Estado - HGE",
+      titulo: "Prestação de serviços de manutenção de elevadores",
+      resumo: "Manutenção preventiva e corretiva em 03 elevadores com reposição de peças.",
+      limite: "26/05/2026",
+      publicacao: "21/05/2026",
+      local: "Hospital Geral do Estado, Salvador - BA",
+      email: "manutencao.hge@saude.ba.gov.br",
+      solicitados: "1 item solicitado",
+      imagem: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80",
+      descricao: "Contratação de empresa especializada para manutenção preventiva e corretiva de elevadores, contemplando atendimento técnico, inspeções periódicas e reposição de peças.",
+      itens: [["1", "03.02.01.000812-4", "Serviço de manutenção preventiva e corretiva de elevadores, com equipe técnica habilitada.", "SV", "12", "Sob consulta"]]
+    },
+    {
+      aviso: "Aviso 228/2026",
+      status: "Aberto",
+      unidade: "Laboratório Central Professor Gonçalo Moniz - LACEN-BA",
+      titulo: "Aquisição de reagente utilizado na preservação e transporte de RNA",
+      resumo: "Aquisição de reagentes para swabs nasofaríngeo, tecido, sangue e soro.",
+      limite: "27/05/2026",
+      publicacao: "21/05/2026",
+      local: "Rua Waldemar Falcão, Salvador - BA",
+      email: "compras.lacen@saude.ba.gov.br",
+      solicitados: "1 item solicitado",
+      imagem: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+      descricao: "Aquisição de reagente utilizado na preservação e transporte de RNA em amostras biológicas, incluindo swabs nasofaríngeos, tecido, sangue e soro.",
+      itens: [["1", "65.01.00.009874-2", "Reagente para preservação e transporte de RNA, embalagem compatível com rotina laboratorial.", "FR", "80", "Sob consulta"]]
+    }
+  ];
+
+  const cards = document.getElementById("cards");
+  const busca = document.getElementById("busca");
+  const unidade = document.getElementById("unidade");
+  const status = document.getElementById("status");
+  const contagem = document.getElementById("contagem");
+  const vazio = document.getElementById("vazio");
+  const modal = document.getElementById("modal");
+  const botaoTema = document.getElementById("btn-tema");
+
+  const normalizar = texto => texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const dataBRParaISO = data => {
+    const [dia, mes, ano] = data.split("/");
+    return `${ano}-${mes}-${dia}`;
+  };
+  const svgCalendario = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>';
+  const svgLocal = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>';
+  const svgItem = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v8M8 12h8"></path></svg>';
+
+  function configurarTema() {
+    const salvo = lerTemaSalvo();
+    aplicarTema(salvo === "escuro");
+  }
+
+  function lerTemaSalvo() {
+    try {
+      return window.localStorage ? window.localStorage.getItem("comprasnet-tema") : null;
+    } catch (erro) {
+      return null;
+    }
+  }
+
+  function salvarTema(tema) {
+    try {
+      if (window.localStorage) window.localStorage.setItem("comprasnet-tema", tema);
+    } catch (erro) {
+      return false;
+    }
+    return true;
+  }
+
+  function aplicarTema(escuro) {
+    document.body.classList.toggle("tema-escuro", escuro);
+    botaoTema.textContent = escuro ? "Modo claro" : "Modo noturno";
+    botaoTema.setAttribute("aria-pressed", String(escuro));
+    salvarTema(escuro ? "escuro" : "claro");
+  }
+
+  function popularUnidades() {
+    [...new Set(avisos.map(aviso => aviso.unidade))].sort().forEach(nome => {
+      const option = document.createElement("option");
+      option.value = nome;
+      option.textContent = nome;
+      unidade.appendChild(option);
+    });
+  }
+
+  function renderizar() {
+    const termo = normalizar(busca.value.trim());
+    const unidadeAtual = unidade.value;
+    const statusAtual = status.value;
+    const inicio = document.getElementById("data-inicio").value;
+    const fim = document.getElementById("data-fim").value;
+
+    const filtrados = avisos.filter(aviso => {
+      const conteudo = normalizar(`${aviso.aviso} ${aviso.titulo} ${aviso.resumo} ${aviso.unidade}`);
+      const dataLimite = dataBRParaISO(aviso.limite);
+      const bateBusca = !termo || conteudo.includes(termo);
+      const bateUnidade = unidadeAtual === "todas" || aviso.unidade === unidadeAtual;
+      const bateStatus = statusAtual === "todos" || aviso.status === statusAtual;
+      const bateInicio = !inicio || dataLimite >= inicio;
+      const bateFim = !fim || dataLimite <= fim;
+      return bateBusca && bateUnidade && bateStatus && bateInicio && bateFim;
+    });
+
+    cards.innerHTML = filtrados.map(aviso => {
+      const indice = avisos.indexOf(aviso);
+      return `
+        <button class="aviso-card" type="button" data-index="${indice}" style="--imagem: url('${aviso.imagem}')">
+          <div class="aviso-card__imagem">
+            <div class="aviso-card__badges">
+              <span class="badge">${aviso.aviso}</span>
+              <span class="badge badge--verde">${aviso.status}</span>
+            </div>
+            <div class="aviso-card__unidade">${aviso.unidade}</div>
+          </div>
+          <div class="aviso-card__corpo">
+            <h2>${aviso.titulo}</h2>
+            <p>${aviso.resumo}</p>
+            <div class="meta">
+              <span>${svgCalendario} Limite: ${aviso.limite}</span>
+              <span>${svgLocal} ${aviso.unidade}</span>
+              <span>${svgItem} ${aviso.solicitados}</span>
+            </div>
+            <div class="aviso-card__rodape">
+              <span class="publicacao">Publicação <strong>${aviso.publicacao}</strong></span>
+              <span>Ver detalhes →</span>
+            </div>
+          </div>
+        </button>
+      `;
+    }).join("");
+
+    contagem.textContent = `${filtrados.length} aviso${filtrados.length === 1 ? "" : "s"} encontrado${filtrados.length === 1 ? "" : "s"}`;
+    vazio.classList.toggle("visivel", filtrados.length === 0);
+  }
+
+  function abrirModal(indice) {
+    const aviso = avisos[indice];
+    document.getElementById("modal-aviso").textContent = `Aviso de Chamamento Público nº ${aviso.aviso.replace("Aviso ", "")}`;
+    document.getElementById("modal-titulo").textContent = aviso.titulo;
+    document.getElementById("modal-unidade").textContent = aviso.unidade;
+    document.getElementById("modal-descricao").textContent = `"${aviso.descricao}"`;
+    document.getElementById("modal-limite").textContent = aviso.limite;
+    document.getElementById("modal-local").textContent = aviso.local;
+    document.getElementById("modal-email").textContent = aviso.email;
+    document.getElementById("modal-publicacao").textContent = `Publicado em: ${aviso.publicacao}`;
+    document.getElementById("modal-link").href = "https://www.comprasnet.ba.gov.br/";
+    document.getElementById("baixar").href = "data:text/plain;charset=utf-8," + encodeURIComponent(`${aviso.aviso}\n${aviso.titulo}\n\n${aviso.descricao}`);
+    document.getElementById("baixar").download = `${aviso.aviso.replace(/[^0-9a-z]+/gi, "-").replace(/^-|-$/g, "").toLowerCase()}-descritivo.txt`;
+
+    document.getElementById("modal-itens").innerHTML = aviso.itens.map(item => `
+      <tr>
+        <td>${item[0]}</td>
+        <td><strong>${item[1]}</strong></td>
+        <td>${item[2]}</td>
+        <td>${item[3]}</td>
+        <td><strong>${item[4]}</strong></td>
+        <td>${item[5]}</td>
+      </tr>
+    `).join("");
+
+    modal.classList.add("aberto");
+    document.body.style.overflow = "hidden";
+    document.getElementById("fechar-modal").focus();
+  }
+
+  function fecharModal() {
+    modal.classList.remove("aberto");
+    document.body.style.overflow = "";
+  }
+
+  document.getElementById("btn-avancados").addEventListener("click", () => {
+    document.getElementById("avancados").classList.toggle("aberto");
+  });
+
+  document.getElementById("grade").addEventListener("click", () => {
+    cards.classList.remove("lista");
+    document.getElementById("grade").classList.add("ativo");
+    document.getElementById("lista").classList.remove("ativo");
+  });
+
+  document.getElementById("lista").addEventListener("click", () => {
+    cards.classList.add("lista");
+    document.getElementById("lista").classList.add("ativo");
+    document.getElementById("grade").classList.remove("ativo");
+  });
+
+  [busca, unidade, status, document.getElementById("data-inicio"), document.getElementById("data-fim")]
+    .forEach(el => el.addEventListener("input", renderizar));
+
+  cards.addEventListener("click", event => {
+    const card = event.target.closest(".aviso-card");
+    if (card) abrirModal(Number(card.dataset.index));
+  });
+
+  document.getElementById("fechar-modal").addEventListener("click", fecharModal);
+  modal.addEventListener("click", event => {
+    if (event.target === modal) fecharModal();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && modal.classList.contains("aberto")) fecharModal();
+  });
+
+  botaoTema.addEventListener("click", () => {
+    aplicarTema(!document.body.classList.contains("tema-escuro"));
+  });
+
+  document.querySelectorAll(".nav-item").forEach(item => {
+    item.addEventListener("mouseenter", () => item.classList.add("menu-aberto"));
+    item.addEventListener("mouseleave", () => item.classList.remove("menu-aberto"));
+    item.addEventListener("focusin", () => item.classList.add("menu-aberto"));
+    item.addEventListener("focusout", () => item.classList.remove("menu-aberto"));
+  });
+
+  function atualizarRelogio() {
+    const agora = new Date();
+    const f = n => n.toString().padStart(2, "0");
+    const texto = `${f(agora.getDate())}/${f(agora.getMonth() + 1)}/${agora.getFullYear()} ${f(agora.getHours())}:${f(agora.getMinutes())}:${f(agora.getSeconds())}`;
+    const relogio = document.getElementById("relogio-topo");
+    if (relogio) relogio.textContent = texto;
+  }
+
+  configurarTema();
+  atualizarRelogio();
+  setInterval(atualizarRelogio, 1000);
+  popularUnidades();
+  renderizar();
+</script>
+</body>
+</html>

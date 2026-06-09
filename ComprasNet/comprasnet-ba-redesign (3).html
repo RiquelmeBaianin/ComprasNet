@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Comprasnet.BA — Portal de Compras do Estado da Bahia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --azul: #003087;
+    --azul-vivo: #0050C8;
+    --azul-claro: #E8EEF9;
+    --vermelho: #C8102E;
+    --vermelho-claro: #FBE8EB;
+    --ouro: #D4A017;
+    --branco: #FFFFFF;
+    --cinza-fundo: #F4F6FB;
+    --cinza-borda: #DDE2EE;
+    --cinza-texto: #5A6480;
+    --texto-principal: #1A2340;
+    --verde: #1A7A45;
+    --verde-claro: #E6F4EC;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cinza-fundo);
+    color: var(--texto-principal);
+    font-size: 15px;
+    line-height: 1.6;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  body.tema-escuro {
+    --azul: #4E8DFF;
+    --azul-vivo: #7DB0FF;
+    --azul-claro: #13223A;
+    --vermelho: #FF5A70;
+    --vermelho-claro: #351820;
+    --ouro: #F6C85F;
+    --branco: #111827;
+    --cinza-fundo: #070B12;
+    --cinza-borda: #2B3547;
+    --cinza-texto: #BAC4D6;
+    --texto-principal: #F4F7FB;
+    --verde: #48D18C;
+    --verde-claro: #102A20;
+  }
+
+  /* ── BARRA TOPO GOVERNO ─────────────────────────────── */
+  .barra-governo {
+    background: var(--azul);
+    color: rgba(255,255,255,0.85);
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+  }
+  .barra-governo__inner {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 24px;
+    gap: 12px;
+  }
+  .barra-governo__links { display: flex; gap: 20px; list-style: none; }
+  .barra-governo__links a {
+    color: rgba(255,255,255,0.8); text-decoration: none;
+    font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em;
+    transition: color 0.15s;
+  }
+  .barra-governo__links a:hover { color: #fff; }
+  .barra-governo__direita { display: flex; align-items: center; gap: 14px; }
+  .relogio-topo {
+    color: rgba(255,255,255,0.7); font-size: 11.5px; font-family: 'Sora', sans-serif;
+  }
+  .btn-acesso-restrito {
+    background: var(--vermelho); color: #fff;
+    border: none; padding: 5px 14px; border-radius: 4px;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+    text-decoration: none; transition: background 0.15s;
+    white-space: nowrap;
+  }
+  .btn-acesso-restrito:hover { background: #a50c24; }
+  .btn-tema {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+  .btn-tema:hover {
+    background: rgba(255,255,255,0.2);
+    border-color: rgba(255,255,255,0.45);
+  }
+
+  /* ── HEADER ─────────────────────────────────────────── */
+  .header {
+    background: var(--branco);
+    border-bottom: 3px solid var(--vermelho);
+    box-shadow: 0 2px 20px rgba(0,48,135,0.08);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header__inner {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; align-items: center; gap: 24px;
+    padding: 14px 24px;
+  }
+  .header__brasao {
+    height: 56px; width: auto; flex-shrink: 0;
+  }
+  .header__divider {
+    width: 2px; height: 40px;
+    background: var(--cinza-borda); flex-shrink: 0;
+  }
+  .header__logo-area { flex-shrink: 0; }
+  .header__logo-nome {
+    font-family: 'Sora', sans-serif;
+    font-size: 24px; font-weight: 700;
+    color: var(--azul);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .header__logo-nome span { color: var(--vermelho); }
+  .header__logo-subtitulo {
+    font-size: 10.5px; color: var(--cinza-texto);
+    font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em;
+    margin-top: 1px;
+  }
+  .header__search { flex: 1; max-width: 480px; margin-left: auto; }
+  .search-box {
+    display: flex; align-items: center;
+    background: var(--cinza-fundo);
+    border: 1.5px solid var(--cinza-borda);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .search-box:focus-within {
+    border-color: var(--azul-vivo);
+    box-shadow: 0 0 0 3px rgba(0,80,200,0.12);
+  }
+  .search-box input {
+    border: none; background: transparent;
+    padding: 10px 14px; flex: 1; font-size: 14px;
+    color: var(--texto-principal); font-family: 'Inter', sans-serif;
+    outline: none;
+  }
+  .search-box input::placeholder { color: var(--cinza-texto); }
+  .search-box button {
+    background: var(--azul); color: #fff;
+    border: none; padding: 10px 18px;
+    cursor: pointer; font-size: 14px;
+    transition: background 0.15s;
+    display: flex; align-items: center; gap: 6px;
+    font-weight: 600;
+  }
+  .search-box button:hover { background: var(--azul-vivo); }
+
+  /* ── NAVEGAÇÃO PRINCIPAL ─────────────────────────────── */
+  .nav-principal {
+    background: var(--azul);
+    position: relative;
+  }
+  .nav-principal__inner {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; align-items: stretch;
+    padding: 0 24px;
+  }
+  .nav-item {
+    position: relative;
+  }
+  .nav-item__link {
+    display: flex; align-items: center; gap: 5px;
+    color: rgba(255,255,255,0.88);
+    text-decoration: none; font-size: 13px;
+    font-weight: 600; padding: 14px 15px;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    font-family: 'Sora', sans-serif;
+  }
+  .nav-item:hover > .nav-item__link,
+  .nav-item__link:focus {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border-bottom-color: var(--ouro);
+  }
+  .nav-item__link svg { opacity: 0.7; }
+  .nav-dropdown {
+    position: absolute; top: 100%; left: 0;
+    background: var(--branco);
+    border: 1px solid var(--cinza-borda);
+    border-top: 3px solid var(--vermelho);
+    border-radius: 0 0 10px 10px;
+    min-width: 230px;
+    box-shadow: 0 12px 32px rgba(0,48,135,0.15);
+    opacity: 0; visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.18s, transform 0.18s, visibility 0.18s;
+    z-index: 200;
+    padding: 8px 0;
+  }
+  .nav-item:hover .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+  .nav-dropdown a {
+    display: block; padding: 9px 18px;
+    color: var(--texto-principal); text-decoration: none;
+    font-size: 13.5px; font-weight: 500;
+    transition: background 0.12s, color 0.12s;
+    border-left: 3px solid transparent;
+  }
+  .nav-dropdown a:hover {
+    background: var(--azul-claro);
+    color: var(--azul);
+    border-left-color: var(--azul-vivo);
+  }
+  .nav-dropdown__header {
+    padding: 6px 18px 4px;
+    font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--cinza-texto);
+  }
+  .nav-dropdown hr {
+    border: none; border-top: 1px solid var(--cinza-borda);
+    margin: 6px 0;
+  }
+
+  /* ── HERO BUSCA RÁPIDA ───────────────────────────────── */
+  .hero {
+    background: linear-gradient(135deg, var(--azul) 0%, #00205A 60%, #1A0A30 100%);
+    padding: 48px 24px 56px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,16,46,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -60px; left: 30%;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,160,23,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero__inner {
+    max-width: 1280px; margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+  .hero__badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(212,160,23,0.2); border: 1px solid rgba(212,160,23,0.4);
+    color: var(--ouro); border-radius: 20px;
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em;
+    padding: 4px 12px; margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .hero__title {
+    font-family: 'Sora', sans-serif;
+    font-size: 32px; font-weight: 700;
+    color: #fff; line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .hero__subtitle {
+    color: rgba(255,255,255,0.7);
+    font-size: 15.5px; margin-bottom: 32px;
+    max-width: 600px;
+  }
+
+  /* Busca grande */
+  .hero-search {
+    display: flex; align-items: stretch;
+    background: rgba(255,255,255,0.96);
+    border-radius: 10px;
+    overflow: hidden;
+    max-width: 680px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    margin-bottom: 40px;
+  }
+  .hero-search select {
+    border: none; background: #F0F3FA;
+    border-right: 1.5px solid var(--cinza-borda);
+    padding: 0 16px; font-size: 13.5px;
+    color: var(--texto-principal); cursor: pointer;
+    font-family: 'Inter', sans-serif; font-weight: 500;
+    outline: none; min-width: 160px;
+  }
+  .hero-search input {
+    flex: 1; border: none; background: transparent;
+    padding: 16px 18px; font-size: 15px;
+    color: var(--texto-principal); font-family: 'Inter', sans-serif;
+    outline: none;
+  }
+  .hero-search input::placeholder { color: #8A97B4; }
+  .hero-search button {
+    background: var(--vermelho); color: #fff;
+    border: none; padding: 0 28px;
+    font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: background 0.15s;
+    font-family: 'Sora', sans-serif;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hero-search button:hover { background: #a50c24; }
+
+  /* Stats rápidos */
+  .hero-stats {
+    display: flex; gap: 32px; flex-wrap: wrap;
+  }
+  .hero-stat {
+    color: rgba(255,255,255,0.85);
+  }
+  .hero-stat__num {
+    font-family: 'Sora', sans-serif;
+    font-size: 26px; font-weight: 700;
+    color: var(--ouro); display: block;
+    line-height: 1;
+  }
+  .hero-stat__label { font-size: 12px; opacity: 0.8; margin-top: 3px; }
+
+  /* ── ACESSO RÁPIDO ──────────────────────────────────── */
+  .secao { padding: 48px 24px; }
+  .secao--branca { background: var(--branco); }
+  .secao__inner { max-width: 1280px; margin: 0 auto; }
+  .secao__titulo {
+    font-family: 'Sora', sans-serif;
+    font-size: 20px; font-weight: 700;
+    color: var(--texto-principal);
+    margin-bottom: 6px;
+  }
+  .secao__subtitulo {
+    font-size: 14px; color: var(--cinza-texto);
+    margin-bottom: 28px;
+  }
+  .secao__linha {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 28px;
+  }
+  .secao__linha-bar {
+    width: 4px; height: 24px;
+    background: var(--vermelho); border-radius: 2px;
+  }
+
+  .acesso-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+  }
+  .acesso-card {
+    background: var(--branco);
+    border: 1.5px solid var(--cinza-borda);
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-decoration: none;
+    color: var(--texto-principal);
+    transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+    display: flex; flex-direction: column; gap: 12px;
+    position: relative; overflow: hidden;
+  }
+  .acesso-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--cor-card, var(--azul));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.2s;
+  }
+  .acesso-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(0,48,135,0.13);
+    border-color: var(--cor-card, var(--azul));
+  }
+  .acesso-card:hover::before { transform: scaleX(1); }
+  .acesso-card__icone {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: var(--bg-icone, var(--azul-claro));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .acesso-card__nome {
+    font-family: 'Sora', sans-serif;
+    font-size: 14px; font-weight: 700;
+    line-height: 1.3;
+    color: var(--texto-principal);
+  }
+  .acesso-card__desc {
+    font-size: 12.5px; color: var(--cinza-texto);
+    line-height: 1.5;
+  }
+  .acesso-card__seta {
+    font-size: 18px; color: var(--cor-card, var(--azul));
+    margin-top: auto; font-weight: 700;
+    transition: transform 0.15s;
+  }
+  .acesso-card:hover .acesso-card__seta { transform: translateX(4px); }
+
+  /* ── PAINEL CENTRAL ─────────────────────────────────── */
+  .painel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 340px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* ── NOTÍCIAS ─────────────────────────────────────── */
+  .noticias-lista { display: flex; flex-direction: column; gap: 14px; }
+  .noticia-card {
+    background: var(--branco);
+    border: 1.5px solid var(--cinza-borda);
+    border-radius: 10px;
+    padding: 18px 20px;
+    text-decoration: none; color: inherit;
+    display: flex; gap: 16px; align-items: flex-start;
+    transition: box-shadow 0.18s, border-color 0.18s;
+  }
+  .noticia-card:hover {
+    box-shadow: 0 4px 16px rgba(0,48,135,0.1);
+    border-color: var(--azul-vivo);
+  }
+  .noticia-card__img {
+    width: 80px; height: 62px;
+    border-radius: 8px; object-fit: cover;
+    background: var(--azul-claro); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+  }
+  .noticia-card__badge {
+    display: inline-block;
+    background: var(--azul-claro); color: var(--azul);
+    font-size: 10px; font-weight: 700; letter-spacing: 0.07em;
+    text-transform: uppercase; padding: 2px 8px;
+    border-radius: 4px; margin-bottom: 5px;
+  }
+  .noticia-card__badge--red {
+    background: var(--vermelho-claro); color: var(--vermelho);
+  }
+  .noticia-card__badge--green {
+    background: var(--verde-claro); color: var(--verde);
+  }
+  .noticia-card__titulo {
+    font-family: 'Sora', sans-serif;
+    font-size: 13.5px; font-weight: 600;
+    line-height: 1.4; color: var(--texto-principal);
+    margin-bottom: 4px;
+  }
+  .noticia-card__data {
+    font-size: 11.5px; color: var(--cinza-texto);
+  }
+
+  /* ── COMPRAS EM DESTAQUE ────────────────────────────── */
+  .compras-lista { display: flex; flex-direction: column; gap: 12px; }
+  .compra-item {
+    background: var(--branco);
+    border: 1.5px solid var(--cinza-borda);
+    border-left: 4px solid var(--cor, var(--azul));
+    border-radius: 0 10px 10px 0;
+    padding: 14px 16px;
+    text-decoration: none; color: inherit;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: box-shadow 0.15s;
+  }
+  .compra-item:hover { box-shadow: 0 4px 16px rgba(0,48,135,0.1); }
+  .compra-item__info {}
+  .compra-item__orgao {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em;
+    color: var(--cinza-texto); text-transform: uppercase;
+  }
+  .compra-item__objeto {
+    font-size: 13px; font-weight: 600;
+    color: var(--texto-principal); margin: 3px 0;
+    line-height: 1.35;
+  }
+  .compra-item__data { font-size: 11.5px; color: var(--cinza-texto); }
+  .compra-item__status {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
+    padding: 4px 10px; border-radius: 20px; white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .status-ativa { background: var(--verde-claro); color: var(--verde); }
+  .status-disputa { background: #FFF3E0; color: #E65100; }
+  .status-encerrada { background: #F3E5F5; color: #6A1B9A; }
+
+  /* ── SIDEBAR ─────────────────────────────────────── */
+  .sidebar { display: flex; flex-direction: column; gap: 20px; }
+
+  .card-widget {
+    background: var(--branco);
+    border: 1.5px solid var(--cinza-borda);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .card-widget__header {
+    background: var(--azul);
+    padding: 14px 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .card-widget__header--vermelho { background: var(--vermelho); }
+  .card-widget__header--verde { background: var(--verde); }
+  .card-widget__titulo {
+    font-family: 'Sora', sans-serif;
+    font-size: 14px; font-weight: 700; color: #fff;
+  }
+  .card-widget__icone { font-size: 20px; }
+  .card-widget__body { padding: 18px; }
+
+  /* CRC Form */
+  .crc-form { display: flex; flex-direction: column; gap: 12px; }
+  .crc-form label {
+    font-size: 12px; font-weight: 600;
+    color: var(--cinza-texto); display: block;
+    margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .crc-form input {
+    width: 100%; border: 1.5px solid var(--cinza-borda);
+    border-radius: 6px; padding: 9px 12px;
+    font-size: 14px; font-family: 'Inter', sans-serif;
+    color: var(--texto-principal);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    outline: none;
+  }
+  .crc-form input:focus {
+    border-color: var(--azul-vivo);
+    box-shadow: 0 0 0 3px rgba(0,80,200,0.1);
+  }
+  .crc-form__ou {
+    text-align: center; font-size: 12px;
+    color: var(--cinza-texto); font-weight: 600;
+    position: relative;
+  }
+  .crc-form__ou::before, .crc-form__ou::after {
+    content: '';
+    position: absolute; top: 50%;
+    width: 38%; height: 1px;
+    background: var(--cinza-borda);
+  }
+  .crc-form__ou::before { left: 0; }
+  .crc-form__ou::after { right: 0; }
+  .btn-primario {
+    background: var(--azul); color: #fff;
+    border: none; border-radius: 6px;
+    padding: 10px 0; width: 100%;
+    font-size: 14px; font-weight: 700;
+    font-family: 'Sora', sans-serif;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .btn-primario:hover { background: var(--azul-vivo); }
+  .btn-secundario {
+    background: transparent; color: var(--cinza-texto);
+    border: 1.5px solid var(--cinza-borda); border-radius: 6px;
+    padding: 9px 0; width: 100%;
+    font-size: 13px; font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .btn-secundario:hover {
+    border-color: var(--azul); color: var(--azul);
+    background: var(--azul-claro);
+  }
+
+  /* Certidões */
+  .certidoes-lista { list-style: none; }
+  .certidoes-lista li { border-bottom: 1px solid var(--cinza-borda); }
+  .certidoes-lista li:last-child { border-bottom: none; }
+  .certidoes-lista a {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0; text-decoration: none;
+    font-size: 13.5px; color: var(--texto-principal); font-weight: 500;
+    transition: color 0.15s;
+  }
+  .certidoes-lista a:hover { color: var(--azul); }
+  .certidoes-lista a::after { content: '›'; font-size: 16px; color: var(--cinza-texto); }
+
+  /* Atendimento */
+  .atendimento-info { display: flex; flex-direction: column; gap: 12px; }
+  .atendimento-item {
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .atendimento-item__icone {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--azul-claro); display: flex;
+    align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .atendimento-item__texto {}
+  .atendimento-item__label {
+    font-size: 11px; font-weight: 700;
+    color: var(--cinza-texto); text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .atendimento-item__valor {
+    font-size: 13px; font-weight: 600; color: var(--texto-principal);
+  }
+
+  /* Protocolo */
+  .protocolo-form { display: flex; gap: 8px; margin-top: 12px; }
+  .protocolo-form input {
+    flex: 1; border: 1.5px solid var(--cinza-borda);
+    border-radius: 6px; padding: 9px 12px;
+    font-size: 13px; font-family: 'Inter', sans-serif;
+    outline: none; transition: border-color 0.15s;
+  }
+  .protocolo-form input:focus { border-color: var(--azul-vivo); }
+  .protocolo-form button {
+    background: var(--azul); color: #fff;
+    border: none; border-radius: 6px;
+    padding: 9px 16px; font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: background 0.15s;
+    font-family: 'Sora', sans-serif;
+  }
+  .protocolo-form button:hover { background: var(--azul-vivo); }
+
+  /* ── BANNER CAF ─────────────────────────────────────── */
+  .banner-caf {
+    background: linear-gradient(135deg, #0A3D62 0%, #1A6B9E 100%);
+    border-radius: 12px;
+    padding: 28px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; margin-bottom: 24px;
+    text-decoration: none;
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+  .banner-caf:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(10,61,98,0.3);
+  }
+  .banner-caf__texto {}
+  .banner-caf__titulo {
+    font-family: 'Sora', sans-serif;
+    font-size: 20px; font-weight: 700; color: #fff;
+    margin-bottom: 6px;
+  }
+  .banner-caf__desc { font-size: 13.5px; color: rgba(255,255,255,0.8); }
+  .banner-caf__btn {
+    background: #fff; color: var(--azul);
+    border-radius: 8px; padding: 12px 24px;
+    font-size: 14px; font-weight: 700;
+    font-family: 'Sora', sans-serif; white-space: nowrap;
+    transition: background 0.15s;
+  }
+  .banner-caf:hover .banner-caf__btn { background: var(--ouro); color: #fff; }
+
+  /* ── SERVIÇOS TERCEIRIZADOS ─────────────────────────── */
+  .servicos-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  }
+  .servico-card {
+    background: var(--branco);
+    border: 1.5px solid var(--cinza-borda);
+    border-radius: 10px; padding: 18px 16px;
+    text-decoration: none; color: var(--texto-principal);
+    text-align: center; transition: all 0.18s;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .servico-card:hover {
+    border-color: var(--azul);
+    box-shadow: 0 6px 20px rgba(0,48,135,0.1);
+    transform: translateY(-2px);
+  }
+  .servico-card__icone {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: var(--azul-claro);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+  }
+  .servico-card__nome {
+    font-family: 'Sora', sans-serif;
+    font-size: 12.5px; font-weight: 700; line-height: 1.3;
+    color: var(--texto-principal);
+  }
+
+  /* ── LEGISLAÇÃO ─────────────────────────────────────── */
+  .legislacao-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  .legis-card {
+    background: var(--branco);
+    border: 1.5px solid var(--cinza-borda);
+    border-radius: 10px; padding: 20px 18px;
+    text-decoration: none; color: inherit;
+    transition: all 0.18s;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .legis-card:hover {
+    border-color: var(--vermelho);
+    box-shadow: 0 6px 20px rgba(200,16,46,0.08);
+  }
+  .legis-card__num {
+    font-family: 'Sora', sans-serif;
+    font-size: 28px; font-weight: 700;
+    color: var(--vermelho); line-height: 1; flex-shrink: 0;
+    opacity: 0.3;
+  }
+  .legis-card__nome {
+    font-size: 14px; font-weight: 700; margin-bottom: 4px;
+    font-family: 'Sora', sans-serif;
+  }
+  .legis-card__desc { font-size: 12.5px; color: var(--cinza-texto); }
+
+  /* ── LINKS ÚTEIS ────────────────────────────────────── */
+  .links-rapidos {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .link-rapido {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--branco); border: 1.5px solid var(--cinza-borda);
+    border-radius: 8px; padding: 12px 16px;
+    text-decoration: none; color: var(--texto-principal);
+    font-size: 13px; font-weight: 500;
+    transition: all 0.15s;
+  }
+  .link-rapido:hover {
+    border-color: var(--azul-vivo);
+    color: var(--azul); background: var(--azul-claro);
+  }
+  .link-rapido__icone { font-size: 18px; }
+
+  /* ── FOOTER ─────────────────────────────────────────── */
+  .footer {
+    background: var(--azul);
+    color: rgba(255,255,255,0.85);
+    padding: 48px 24px 24px;
+    margin-top: 48px;
+  }
+  .footer__inner {
+    max-width: 1280px; margin: 0 auto;
+  }
+  .footer__grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px; margin-bottom: 40px;
+  }
+  .footer__logo-area { }
+  .footer__logo {
+    font-family: 'Sora', sans-serif;
+    font-size: 22px; font-weight: 700; color: #fff;
+    margin-bottom: 8px;
+  }
+  .footer__logo span { color: var(--ouro); }
+  .footer__desc { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+  .footer__endereco {
+    font-size: 12.5px; color: rgba(255,255,255,0.55);
+    margin-top: 14px; line-height: 1.7;
+  }
+  .footer__col-titulo {
+    font-family: 'Sora', sans-serif;
+    font-size: 12px; font-weight: 700;
+    color: var(--ouro); text-transform: uppercase;
+    letter-spacing: 0.1em; margin-bottom: 14px;
+  }
+  .footer__links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer__links a {
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    font-size: 13px; transition: color 0.15s;
+  }
+  .footer__links a:hover { color: #fff; }
+  .footer__bottom {
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 20px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer__copy { font-size: 12px; color: rgba(255,255,255,0.45); }
+  .footer__brasao {
+    height: 48px; opacity: 0.6; filter: brightness(0) invert(1);
+    transition: opacity 0.15s;
+  }
+  .footer__brasao:hover { opacity: 0.9; }
+
+  /* ── TAG URGENTE ─────────────────────────────────────── */
+  .tag-urgente {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--vermelho); color: #fff;
+    font-size: 9.5px; font-weight: 800; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 2px 7px; border-radius: 3px;
+    vertical-align: middle; margin-left: 6px;
+  }
+  .tag-novo {
+    display: inline-flex; align-items: center;
+    background: var(--verde-claro); color: var(--verde);
+    font-size: 9.5px; font-weight: 800; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 2px 7px; border-radius: 3px;
+    margin-left: 6px;
+  }
+
+  /* ── SEPARADOR DECORATIVO ──────────────────────────── */
+  .linha-decor {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--cinza-borda) 20%, var(--cinza-borda) 80%, transparent);
+    margin: 0;
+  }
+
+  /* ── ALERTA SISTEMA ─────────────────────────────────── */
+  .alerta-sistema {
+    background: #FFF8E1; border-left: 4px solid var(--ouro);
+    padding: 12px 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .alerta-sistema__inner {
+    max-width: 1280px; margin: 0 auto; width: 100%;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .alerta-sistema__icone { font-size: 18px; flex-shrink: 0; }
+  .alerta-sistema__texto { font-size: 13px; font-weight: 500; color: #7B5800; }
+  .alerta-sistema__texto a { color: var(--azul); font-weight: 700; }
+
+  .chamamento-destaque {
+    background:
+      radial-gradient(circle at 12% 20%, rgba(212,160,23,0.28), transparent 28%),
+      linear-gradient(135deg, var(--azul) 0%, #064B9B 54%, var(--vermelho) 100%);
+    color: #fff;
+    padding: 22px 24px;
+  }
+  .chamamento-destaque__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 18px;
+    align-items: center;
+  }
+  .chamamento-destaque__icone {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.25);
+    display: grid;
+    place-items: center;
+  }
+  .chamamento-destaque__icone svg {
+    width: 28px;
+    height: 28px;
+  }
+  .chamamento-destaque__tag {
+    display: inline-flex;
+    margin-bottom: 5px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.16);
+    font-family: 'Sora', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .chamamento-destaque__titulo {
+    font-family: 'Sora', sans-serif;
+    font-size: 24px;
+    line-height: 1.15;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .chamamento-destaque__texto {
+    color: rgba(255,255,255,0.82);
+    font-size: 14px;
+  }
+  .chamamento-destaque__botao {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--azul);
+    text-decoration: none;
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+    white-space: nowrap;
+  }
+  .chamamento-destaque__botao:hover {
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+
+  body.tema-escuro .barra-governo {
+    background: #030712;
+  }
+  body.tema-escuro .header,
+  body.tema-escuro .nav-dropdown,
+  body.tema-escuro .search-box,
+  body.tema-escuro .hero-search,
+  body.tema-escuro .acesso-card,
+  body.tema-escuro .noticia-card,
+  body.tema-escuro .card-widget,
+  body.tema-escuro .servico-card,
+  body.tema-escuro .legis-card,
+  body.tema-escuro .link-util,
+  body.tema-escuro .secao--branca {
+    background: var(--branco);
+  }
+  body.tema-escuro .header {
+    box-shadow: 0 2px 22px rgba(0,0,0,0.35);
+  }
+  body.tema-escuro .nav-principal,
+  body.tema-escuro .footer {
+    background: #050A14;
+  }
+  body.tema-escuro .alerta-sistema {
+    background: #251C09;
+    border-left-color: var(--ouro);
+  }
+  body.tema-escuro .alerta-sistema__texto {
+    color: #F8D98B;
+  }
+  body.tema-escuro input,
+  body.tema-escuro select,
+  body.tema-escuro textarea {
+    color: var(--texto-principal);
+  }
+  body.tema-escuro .search-box input,
+  body.tema-escuro .hero-search input,
+  body.tema-escuro .hero-search select {
+    background: transparent;
+  }
+  body.tema-escuro .header__brasao,
+  body.tema-escuro .footer__brasao {
+    filter: brightness(0) invert(1);
+  }
+
+  /* Responsividade */
+  @media (max-width: 1100px) {
+    .painel-grid { grid-template-columns: 1fr 1fr; }
+    .sidebar { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr 1fr; }
+    .footer__grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .barra-governo__links { display: none; }
+    .header__search { display: none; }
+    .nav-principal__inner { overflow-x: auto; }
+    .painel-grid { grid-template-columns: 1fr; }
+    .sidebar { grid-template-columns: 1fr; }
+    .servicos-grid { grid-template-columns: 1fr 1fr; }
+    .legislacao-grid { grid-template-columns: 1fr; }
+    .footer__grid { grid-template-columns: 1fr; }
+    .hero__title { font-size: 24px; }
+    .hero-search { flex-direction: column; border-radius: 10px; }
+    .hero-search select { border-right: none; border-bottom: 1.5px solid var(--cinza-borda); }
+    .hero-search button { padding: 14px; border-radius: 0 0 10px 10px; }
+    .banner-caf { flex-direction: column; text-align: center; }
+    .acesso-grid { grid-template-columns: 1fr 1fr; }
+    .chamamento-destaque__inner { grid-template-columns: 1fr; text-align: left; }
+    .chamamento-destaque__botao { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── BARRA GOVERNO ──────────────────────────────────── -->
+<div class="barra-governo">
+  <div class="barra-governo__inner">
+    <ul class="barra-governo__links">
+      <li><a href="http://www.bahia.ba.gov.br/node/3831">Sites do Governo</a></li>
+      <li><a href="http://www.transparencia.ba.gov.br/">Transparência</a></li>
+      <li><a href="http://www.ouvidoriageral.ba.gov.br">Ouvidoria Geral</a></li>
+      <li><a href="#">Acessibilidade</a></li>
+      <li><a href="https://www.ba.gov.br/comunicacao/lei-de-acesso-a-informacao">Acesso à Informação</a></li>
+    </ul>
+    <div class="barra-governo__direita">
+      <button class="btn-tema" id="btn-tema" type="button" aria-pressed="false" title="Alternar modo noturno">
+        Modo noturno
+      </button>
+      <span class="relogio-topo" id="relogio-topo">—</span>
+      <a href="comprasnet-ba-acesso-restrito.html" class="btn-acesso-restrito">🔒 Acesso Restrito</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── HEADER ─────────────────────────────────────────── -->
+<header class="header">
+  <div class="header__inner">
+    <a href="http://www.bahia.ba.gov.br/">
+      <img class="header__brasao"
+           src="https://comprasnet.ba.gov.br/sites/default/files/brasao-estado.png"
+           alt="Brasão do Estado da Bahia"
+           onerror="this.style.display='none'"/>
+    </a>
+    <div class="header__divider"></div>
+    <div class="header__logo-area">
+      <div class="header__logo-nome">Comprasnet<span>.BA</span></div>
+      <div class="header__logo-subtitulo">Portal de Compras do Estado da Bahia</div>
+    </div>
+    <div class="header__search">
+      <div class="search-box">
+        <input type="text" placeholder="Buscar editais, fornecedores, licitações…"/>
+        <button>
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          Buscar
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ── NAVEGAÇÃO ──────────────────────────────────────── -->
+<nav class="nav-principal" role="navigation" aria-label="Menu principal">
+  <div class="nav-principal__inner">
+
+    <div class="nav-item">
+      <a href="/content/compra-eletr%C3%B4nica-apresenta%C3%A7%C3%A3o" class="nav-item__link">
+        🛒 Compra Eletrônica
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+      </a>
+      <div class="nav-dropdown">
+        <div class="nav-dropdown__header">Compra Eletrônica</div>
+        <a href="/content/compra-eletr%C3%B4nica-apresenta%C3%A7%C3%A3o">Apresentação</a>
+        <a href="/inter/system/CompraEletronica/ComprasAtivasFormulario.asp">🟢 Compras Ativas</a>
+        <a href="/inter/system/CompraEletronica/ComprasemDisputaFormulario.asp">🟠 Compras em Disputa</a>
+        <a href="/inter/system/CompraEletronica/ResultadoFiltro.asp">📋 Resultados</a>
+      </div>
+    </div>
+
+    <div class="nav-item">
+      <a href="/content/apresentacao-licitacao" class="nav-item__link">
+        ⚖️ Licitação
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+      </a>
+      <div class="nav-dropdown">
+        <div class="nav-dropdown__header">Licitação</div>
+        <a href="/content/apresentacao-licitacao">Apresentação</a>
+        <a href="/inter/system/Licitacao/FormularioConsultaEdital.asp">📄 Editais</a>
+        <a href="/inter/system/Licitacao/FormularioConsultaAcompanhamento.asp">🔍 Acompanhamentos</a>
+        <a href="/content/sessao-virtual">🖥️ Sessão Virtual</a>
+        <a href="comprasnet-ba-chamamento-publico.html">Chamamento Público</a>
+      </div>
+    </div>
+
+    <div class="nav-item">
+      <a href="/content/apresentacao-fornecedores" class="nav-item__link">
+        🏢 Fornecedor
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+      </a>
+      <div class="nav-dropdown">
+        <div class="nav-dropdown__header">Fornecedor</div>
+        <a href="/content/apresentacao-fornecedores">Apresentação</a>
+        <a href="https://www.comprasnet.ba.gov.br/content/caf-digital-2">🆔 CAF Digital</a>
+        <a href="/inter/system/Fornecedor/ConsultaSolicitacoes.asp">Consulta de Solicitações</a>
+        <a href="/content/fornecedor">Documentação</a>
+        <a href="/inter/system/Fornecedor/QualificacaoTecnicaFamilia.asp">Qualificação Técnica</a>
+        <hr/>
+        <a href="/inter/system/Fornecedor/FornecedorComPenalidade.asp">🚫 Fornecedores Sancionados</a>
+      </div>
+    </div>
+
+    <div class="nav-item">
+      <a href="/content/apresentacao-catalogo" class="nav-item__link">
+        📦 Catálogo
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+      </a>
+      <div class="nav-dropdown">
+        <div class="nav-dropdown__header">Catálogo</div>
+        <a href="/content/apresentacao-catalogo">Apresentação</a>
+        <a href="/inter/system/catalogo/consultacatalogoformulario.asp">🔍 Consulta</a>
+      </div>
+    </div>
+
+    <div class="nav-item">
+      <a href="/content/apresenta%C3%A7%C3%A3o-2" class="nav-item__link">
+        💰 Banco de Preços
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+      </a>
+      <div class="nav-dropdown">
+        <div class="nav-dropdown__header">Banco de Preços</div>
+        <a href="/content/apresenta%C3%A7%C3%A3o-2">Apresentação</a>
+        <a href="/inter/system/catalogo/consultaitembancopreco.asp">🔍 Consulta</a>
+        <a href="/content/banco-de-pre%C3%A7os-1">📊 Valor Referencial</a>
+      </div>
+    </div>
+
+    <div class="nav-item">
+      <a href="/content/compras" class="nav-item__link">
+        🗂️ Compras
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+      </a>
+      <div class="nav-dropdown">
+        <div class="nav-dropdown__header">Compras</div>
+        <a href="/content/compras">Apresentação</a>
+        <a href="/inter/system/Compras/PlanejamentoCompras.asp">Planejamento</a>
+        <a href="/inter/system/compras/planocontratacaoanual.asp">Plano Anual</a>
+        <a href="/inter/system/compras/contratos.asp">📝 Contratos</a>
+        <a href="/content/compras-0">Valores Limites</a>
+      </div>
+    </div>
+
+    <div class="nav-item">
+      <a href="/content/apresenta%C3%A7%C3%A3o-1" class="nav-item__link">
+        📋 Registro de Preços
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+      </a>
+      <div class="nav-dropdown">
+        <div class="nav-dropdown__header">Registro de Preços</div>
+        <a href="/content/apresenta%C3%A7%C3%A3o-1">Apresentação</a>
+        <a href="/content/registro-de-pre%C3%A7os-0">Política</a>
+        <a href="/inter/system/RegistroPreco/ConsultaItemRegistrado.asp">Itens Registrados</a>
+        <a href="/inter/system/RegistroPreco/LicitacaoItemRegistrado.asp">Acompanhamento</a>
+      </div>
+    </div>
+
+    <div class="nav-item">
+      <a href="/content/apresentacao-legislacao" class="nav-item__link">
+        📜 Legislação
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+      </a>
+      <div class="nav-dropdown">
+        <div class="nav-dropdown__header">Legislação</div>
+        <a href="/content/apresentacao-legislacao">Apresentação</a>
+        <a href="https://www.comprasnet.ba.gov.br/content/lei">Leis Federais</a>
+        <a href="https://www.comprasnet.ba.gov.br/content/leis">Leis Estaduais</a>
+        <a href="https://www.comprasnet.ba.gov.br/content/decretos">Decretos</a>
+        <a href="https://www.comprasnet.ba.gov.br/content/legisla%C3%A7%C3%A3o-2">Instruções Normativas</a>
+        <a href="https://www.comprasnet.ba.gov.br/content/legisla%C3%A7%C3%A3o">Portarias</a>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<!-- ── ALERTA ──────────────────────────────────────────── -->
+<div class="alerta-sistema">
+  <div class="alerta-sistema__inner">
+    <span class="alerta-sistema__icone">ℹ️</span>
+    <span class="alerta-sistema__texto">
+      Com dificuldades de acesso? Consulte nosso
+      <a href="/content/dificuldades-no-acesso-clique-aqui">tutorial de resolução de problemas</a>
+      para Chrome e Firefox.
+    </span>
+  </div>
+</div>
+
+<section class="chamamento-destaque" aria-label="Destaque para chamamento público">
+  <div class="chamamento-destaque__inner">
+    <div class="chamamento-destaque__icone" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M5 5h14v14H5z"></path>
+        <path d="M8 9h8M8 13h5"></path>
+      </svg>
+    </div>
+    <div>
+      <span class="chamamento-destaque__tag">Novo painel</span>
+      <h2 class="chamamento-destaque__titulo">Avisos de Chamamento Público</h2>
+      <p class="chamamento-destaque__texto">Consulte oportunidades abertas, veja prazos e acesse os detalhes completos de cada aviso em uma página dedicada.</p>
+    </div>
+    <a class="chamamento-destaque__botao" href="comprasnet-ba-chamamento-publico.html">
+      Acessar Chamamentos
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- ── HERO ───────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero__inner">
+    <div class="hero__badge">🏛️ Estado da Bahia — SAEB</div>
+    <h1 class="hero__title">Portal de Compras Públicas<br/>do Estado da Bahia</h1>
+    <p class="hero__subtitle">Transparência, eficiência e legalidade nas contratações públicas baianas.</p>
+
+    <div class="hero-search">
+      <select aria-label="Tipo de busca">
+        <option>Licitações</option>
+        <option>Fornecedores</option>
+        <option>Contratos</option>
+        <option>Editais</option>
+        <option>Itens Registrados</option>
+      </select>
+      <input type="text" placeholder="Ex: número do edital, CNPJ, objeto da licitação…" aria-label="Busca"/>
+      <button type="button">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        Buscar
+      </button>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat__num">4.200+</span>
+        <span class="hero-stat__label">Licitações em 2025</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat__num">18.000+</span>
+        <span class="hero-stat__label">Fornecedores cadastrados</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat__num">R$&nbsp;3,2&nbsp;Bi</span>
+        <span class="hero-stat__label">Contratos ativos</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat__num">220+</span>
+        <span class="hero-stat__label">Órgãos atendidos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ACESSO RÁPIDO ──────────────────────────────────── -->
+<section class="secao secao--branca">
+  <div class="secao__inner">
+    <div class="secao__linha">
+      <div class="secao__linha-bar"></div>
+      <div>
+        <h2 class="secao__titulo">Acesso Rápido</h2>
+        <p class="secao__subtitulo">As funcionalidades mais usadas em um só lugar</p>
+      </div>
+    </div>
+
+    <div class="acesso-grid">
+
+      <a href="/inter/system/CompraEletronica/ComprasAtivasFormulario.asp"
+         class="acesso-card" style="--cor-card: #1A7A45; --bg-icone: #E6F4EC;">
+        <div class="acesso-card__icone">🟢</div>
+        <div class="acesso-card__nome">Compras Ativas</div>
+        <div class="acesso-card__desc">Consulte as compras em andamento no estado</div>
+        <div class="acesso-card__seta">→</div>
+      </a>
+
+      <a href="/inter/system/CompraEletronica/ComprasemDisputaFormulario.asp"
+         class="acesso-card" style="--cor-card: #E65100; --bg-icone: #FFF3E0;">
+        <div class="acesso-card__icone">🔥</div>
+        <div class="acesso-card__nome">Compras em Disputa</div>
+        <div class="acesso-card__desc">Pregões e disputas acontecendo agora</div>
+        <div class="acesso-card__seta" style="color:#E65100;">→</div>
+      </a>
+
+      <a href="/inter/system/Licitacao/FormularioConsultaEdital.asp"
+         class="acesso-card" style="--cor-card: var(--azul-vivo); --bg-icone: var(--azul-claro);">
+        <div class="acesso-card__icone">📄</div>
+        <div class="acesso-card__nome">Editais</div>
+        <div class="acesso-card__desc">Consulte editais de licitação publicados</div>
+        <div class="acesso-card__seta">→</div>
+      </a>
+
+      <a href="https://cadastrodefornecedores.saeb.ba.gov.br"
+         class="acesso-card" style="--cor-card: #6A1B9A; --bg-icone: #F3E5F5;">
+        <div class="acesso-card__icone">🆔</div>
+        <div class="acesso-card__nome">CAF Digital</div>
+        <div class="acesso-card__desc">Cadastro de fornecedores do Estado da Bahia</div>
+        <div class="acesso-card__seta" style="color:#6A1B9A;">→</div>
+      </a>
+
+      <a href="/inter/system/RegistroPreco/ConsultaItemRegistrado.asp"
+         class="acesso-card" style="--cor-card: var(--ouro); --bg-icone: #FEF8EA;">
+        <div class="acesso-card__icone">📊</div>
+        <div class="acesso-card__nome">Itens Registrados</div>
+        <div class="acesso-card__desc">Preços registrados em ata para contratação</div>
+        <div class="acesso-card__seta" style="color:var(--ouro);">→</div>
+      </a>
+
+      <a href="/inter/system/compras/contratos.asp"
+         class="acesso-card" style="--cor-card: var(--azul); --bg-icone: var(--azul-claro);">
+        <div class="acesso-card__icone">📝</div>
+        <div class="acesso-card__nome">Contratos</div>
+        <div class="acesso-card__desc">Consulte contratos firmados pelos órgãos</div>
+        <div class="acesso-card__seta">→</div>
+      </a>
+
+      <a href="/inter/system/catalogo/consultacatalogoformulario.asp"
+         class="acesso-card" style="--cor-card: #00695C; --bg-icone: #E0F2F1;">
+        <div class="acesso-card__icone">📦</div>
+        <div class="acesso-card__nome">Catálogo</div>
+        <div class="acesso-card__desc">Pesquise bens e serviços padronizados</div>
+        <div class="acesso-card__seta" style="color:#00695C;">→</div>
+      </a>
+
+      <a href="/inter/system/Fornecedor/FornecedorComPenalidade.asp"
+         class="acesso-card" style="--cor-card: var(--vermelho); --bg-icone: var(--vermelho-claro);">
+        <div class="acesso-card__icone">🚫</div>
+        <div class="acesso-card__nome">Fornecedores Sancionados</div>
+        <div class="acesso-card__desc">Consulte empresas com penalidades aplicadas</div>
+        <div class="acesso-card__seta" style="color:var(--vermelho);">→</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<div class="linha-decor"></div>
+
+<!-- ── PAINEL PRINCIPAL ──────────────────────────────── -->
+<section class="secao">
+  <div class="secao__inner">
+    <div class="painel-grid">
+
+      <!-- NOTÍCIAS -->
+      <div>
+        <div class="secao__linha">
+          <div class="secao__linha-bar"></div>
+          <h2 class="secao__titulo">Avisos e Notícias</h2>
+        </div>
+
+        <div class="noticias-lista">
+
+          <a href="/content/saeb-consulta-p%C3%BAblica-n%C2%BA-0012026" class="noticia-card">
+            <div class="noticia-card__img">🏛️</div>
+            <div>
+              <span class="noticia-card__badge noticia-card__badge--red">Consulta Pública</span>
+              <div class="noticia-card__titulo">SAEB — Consulta Pública Nº 001/2026: PPP do Centro Administrativo da Bahia</div>
+              <div class="noticia-card__data">📅 Maio 2026 · SAEB</div>
+            </div>
+          </a>
+
+          <a href="/content/sei-aviso-de-cota%C3%A7%C3%A3o-de-pre%C3%A7o" class="noticia-card">
+            <div class="noticia-card__img">🤖</div>
+            <div>
+              <span class="noticia-card__badge">Cotação de Preço</span>
+              <div class="noticia-card__titulo">SEI — Pedido de cotação para plataforma de geração de vídeos por IA (SaaS)</div>
+              <div class="noticia-card__data">📅 Maio 2026 · SEI</div>
+            </div>
+          </a>
+
+          <a href="/content/saeb-credenciamentos-0" class="noticia-card">
+            <div class="noticia-card__img">📋</div>
+            <div>
+              <span class="noticia-card__badge">Credenciamento</span>
+              <div class="noticia-card__titulo">SAEB — Credenciamentos: confira os editais abertos</div>
+              <div class="noticia-card__data">📅 Maio 2026 · SAEB</div>
+            </div>
+          </a>
+
+          <a href="/content/sec-aviso-de-credenciamento" class="noticia-card">
+            <div class="noticia-card__img">📚</div>
+            <div>
+              <span class="noticia-card__badge">Credenciamento</span>
+              <div class="noticia-card__titulo">SEC — Levantamento de preços de mercado para futuras contratações</div>
+              <div class="noticia-card__data">📅 Maio 2026 · Secretaria da Educação</div>
+            </div>
+          </a>
+
+          <a href="/content/sesab-avisos-de-chamamentos-p%C3%BAblicos" class="noticia-card">
+            <div class="noticia-card__img">🏥</div>
+            <div>
+              <span class="noticia-card__badge noticia-card__badge--green">Chamamento Público</span>
+              <div class="noticia-card__titulo">SESAB — Avisos de chamamentos públicos para composição de preços</div>
+              <div class="noticia-card__data">📅 Maio 2026 · Secretaria da Saúde</div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- COMPRAS EM DESTAQUE -->
+      <div>
+        <div class="secao__linha">
+          <div class="secao__linha-bar" style="background: var(--verde);"></div>
+          <h2 class="secao__titulo">Compras em Andamento</h2>
+        </div>
+
+        <div class="compras-lista">
+
+          <a href="/inter/system/CompraEletronica/ComprasAtivasFormulario.asp" class="compra-item" style="--cor: var(--verde);">
+            <div class="compra-item__info">
+              <div class="compra-item__orgao">SESAB</div>
+              <div class="compra-item__objeto">Medicamentos e insumos hospitalares — Lote 04</div>
+              <div class="compra-item__data">Abertura: 28/05/2026</div>
+            </div>
+            <span class="compra-item__status status-ativa">● Ativa</span>
+          </a>
+
+          <a href="/inter/system/CompraEletronica/ComprasemDisputaFormulario.asp" class="compra-item" style="--cor: #E65100;">
+            <div class="compra-item__info">
+              <div class="compra-item__orgao">SAEB</div>
+              <div class="compra-item__objeto">Serviços de TI — Infraestrutura em nuvem</div>
+              <div class="compra-item__data">Em disputa agora</div>
+            </div>
+            <span class="compra-item__status status-disputa">⏱ Disputa</span>
+          </a>
+
+          <a href="/inter/system/Licitacao/FormularioConsultaEdital.asp" class="compra-item" style="--cor: var(--azul-vivo);">
+            <div class="compra-item__info">
+              <div class="compra-item__orgao">SEC</div>
+              <div class="compra-item__objeto">Merenda escolar — Municípios do interior</div>
+              <div class="compra-item__data">Abertura: 30/05/2026</div>
+            </div>
+            <span class="compra-item__status status-ativa">● Ativa</span>
+          </a>
+
+          <a href="/inter/system/CompraEletronica/ComprasAtivasFormulario.asp" class="compra-item" style="--cor: var(--verde);">
+            <div class="compra-item__info">
+              <div class="compra-item__orgao">SSP</div>
+              <div class="compra-item__objeto">Serviços de vigilância patrimonial</div>
+              <div class="compra-item__data">Abertura: 02/06/2026</div>
+            </div>
+            <span class="compra-item__status status-ativa">● Ativa</span>
+          </a>
+
+          <a href="/inter/system/CompraEletronica/ResultadoFiltro.asp" class="compra-item" style="--cor: #6A1B9A;">
+            <div class="compra-item__info">
+              <div class="compra-item__orgao">SEFAZ</div>
+              <div class="compra-item__objeto">Material de expediente — Pregão eletrônico</div>
+              <div class="compra-item__data">Encerrado: 20/05/2026</div>
+            </div>
+            <span class="compra-item__status status-encerrada">✓ Encerrado</span>
+          </a>
+
+        </div>
+
+        <div style="margin-top:14px;">
+          <a href="/inter/system/CompraEletronica/ComprasAtivasFormulario.asp"
+             style="display:inline-flex;align-items:center;gap:6px;color:var(--azul);font-size:13.5px;font-weight:700;text-decoration:none;">
+            Ver todas as compras →
+          </a>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+
+        <!-- CRC -->
+        <div class="card-widget">
+          <div class="card-widget__header">
+            <span class="card-widget__icone">🪪</span>
+            <span class="card-widget__titulo">Certificado de Registro Cadastral</span>
+          </div>
+          <div class="card-widget__body">
+            <form class="crc-form" action="https://comprasnet3.ba.gov.br/Fornecedor/Certificado.asp" method="post">
+              <div>
+                <label for="crc">CRC / CRS</label>
+                <input type="text" id="crc" name="NumeroCertificado" placeholder="Número do certificado"/>
+              </div>
+              <div class="crc-form__ou">ou</div>
+              <div>
+                <label for="cnpj">CNPJ / CPF</label>
+                <input type="text" id="cnpj" name="NumeroCNPJ" placeholder="00.000.000/0000-00"/>
+              </div>
+              <button type="submit" class="btn-primario">🖨️ Emitir Certificado</button>
+              <button type="reset" class="btn-secundario">Limpar</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- CERTIDÕES -->
+        <div class="card-widget">
+          <div class="card-widget__header card-widget__header--vermelho">
+            <span class="card-widget__icone">📋</span>
+            <span class="card-widget__titulo">Certidões</span>
+          </div>
+          <div class="card-widget__body">
+            <ul class="certidoes-lista">
+              <li><a href="http://www.sintegra.gov.br/">Inscrição Estadual</a></li>
+              <li><a href="http://www.tst.jus.br/certidao/">Certidão Trabalhista (TST)</a></li>
+              <li><a href="http://www.caixa.gov.br/beneficios-trabalhador/fgts/Paginas/default.aspx">FGTS (Caixa)</a></li>
+              <li><a href="http://www.sefaz.salvador.ba.gov.br/">Receita Municipal</a></li>
+              <li><a href="/content/receita-estadual">Receita Estadual</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ATENDIMENTO -->
+        <div class="card-widget">
+          <div class="card-widget__header card-widget__header--verde">
+            <span class="card-widget__icone">📞</span>
+            <span class="card-widget__titulo">Atendimento</span>
+          </div>
+          <div class="card-widget__body">
+            <div class="atendimento-info">
+              <div class="atendimento-item">
+                <div class="atendimento-item__icone">🕐</div>
+                <div class="atendimento-item__texto">
+                  <div class="atendimento-item__label">Horário</div>
+                  <div class="atendimento-item__valor">Seg–Sex 08h30–12h e 13h30–18h</div>
+                </div>
+              </div>
+              <div class="atendimento-item">
+                <div class="atendimento-item__icone">📞</div>
+                <div class="atendimento-item__texto">
+                  <div class="atendimento-item__label">Comprasnet.BA</div>
+                  <div class="atendimento-item__valor">(71) 3115-1608</div>
+                </div>
+              </div>
+              <div class="atendimento-item">
+                <div class="atendimento-item__icone">🏢</div>
+                <div class="atendimento-item__texto">
+                  <div class="atendimento-item__label">CCL — Licitação</div>
+                  <div class="atendimento-item__valor">(71) 3115-3130</div>
+                </div>
+              </div>
+              <div class="atendimento-item">
+                <div class="atendimento-item__icone">📍</div>
+                <div class="atendimento-item__texto">
+                  <div class="atendimento-item__label">FAQ</div>
+                  <div class="atendimento-item__valor"><a href="/faq" style="color:var(--azul);font-weight:600;">Perguntas Frequentes →</a></div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <p style="font-size:12.5px;color:var(--cinza-texto);margin-top:14px;margin-bottom:8px;font-weight:600;">
+                🔍 Consultar protocolo de atendimento
+              </p>
+              <div class="protocolo-form">
+                <input type="text" placeholder="Nº do protocolo"/>
+                <button type="button">Buscar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BANNER CAF ─────────────────────────────────────── -->
+<section class="secao secao--branca" style="padding-top: 0;">
+  <div class="secao__inner">
+    <a href="https://cadastrodefornecedores.saeb.ba.gov.br" class="banner-caf">
+      <div class="banner-caf__texto">
+        <div class="banner-caf__titulo">🆔 Cadastro de Fornecedores — CAF Digital</div>
+        <div class="banner-caf__desc">
+          Cadastre sua empresa e habilite-se a participar das licitações do Estado da Bahia.<br/>
+          Processo 100% digital, simples e gratuito.
+        </div>
+      </div>
+      <div class="banner-caf__btn">Acessar CAF Digital →</div>
+    </a>
+  </div>
+</section>
+
+<div class="linha-decor"></div>
+
+<!-- ── SERVIÇOS TERCEIRIZADOS ────────────────────────── -->
+<section class="secao">
+  <div class="secao__inner">
+    <div class="secao__linha">
+      <div class="secao__linha-bar" style="background: var(--ouro);"></div>
+      <div>
+        <h2 class="secao__titulo">Serviços Terceirizados</h2>
+        <p class="secao__subtitulo">Ferramentas para gestão e fiscalização</p>
+      </div>
+    </div>
+
+    <div class="servicos-grid">
+      <a href="/inter/fiscalizacao/Login" class="servico-card">
+        <div class="servico-card__icone">🔑</div>
+        <div class="servico-card__nome">Acesso ao Sistema de Fiscalização</div>
+      </a>
+      <a href="/sites/default/files/detalhamento_atividades_fiscalizacao_brasao.pdf" class="servico-card">
+        <div class="servico-card__icone">📌</div>
+        <div class="servico-card__nome">Detalhamento das Atividades de Fiscalização</div>
+      </a>
+      <a href="/content/modelo-de-planilha-para-c%C3%A1lculo-do-percentual-0" class="servico-card">
+        <div class="servico-card__icone">📊</div>
+        <div class="servico-card__nome">Planilha de Cálculo de Percentual</div>
+      </a>
+      <a href="/sites/default/files/guia_rapido_fornecedor_banner_servicos_terceirizados_comprasnet.ba_v2_1_atualizado.pdf" class="servico-card">
+        <div class="servico-card__icone">📗</div>
+        <div class="servico-card__nome">Guia Rápido do Fornecedor</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="linha-decor"></div>
+
+<!-- ── LEGISLAÇÃO ─────────────────────────────────────── -->
+<section class="secao secao--branca">
+  <div class="secao__inner">
+    <div class="secao__linha">
+      <div class="secao__linha-bar" style="background: var(--vermelho);"></div>
+      <div>
+        <h2 class="secao__titulo">Legislação</h2>
+        <p class="secao__subtitulo">Base legal das compras e contratações públicas baianas</p>
+      </div>
+    </div>
+
+    <div class="legislacao-grid">
+      <a href="https://www.comprasnet.ba.gov.br/content/legisla%C3%A7%C3%A3o-8" class="legis-card">
+        <div class="legis-card__num">01</div>
+        <div>
+          <div class="legis-card__nome">Leis</div>
+          <div class="legis-card__desc">Federais e Estaduais</div>
+        </div>
+      </a>
+      <a href="https://www.comprasnet.ba.gov.br/content/legisla%C3%A7%C3%A3o-13" class="legis-card">
+        <div class="legis-card__num">02</div>
+        <div>
+          <div class="legis-card__nome">Decretos</div>
+          <div class="legis-card__desc">Federal e Estadual</div>
+        </div>
+      </a>
+      <a href="https://www.comprasnet.ba.gov.br/content/legisla%C3%A7%C3%A3o-2" class="legis-card">
+        <div class="legis-card__num">03</div>
+        <div>
+          <div class="legis-card__nome">Instruções Normativas</div>
+          <div class="legis-card__desc">SAEB e órgãos federais</div>
+        </div>
+      </a>
+      <a href="https://www.comprasnet.ba.gov.br/content/legisla%C3%A7%C3%A3o" class="legis-card">
+        <div class="legis-card__num">04</div>
+        <div>
+          <div class="legis-card__nome">Portarias</div>
+          <div class="legis-card__desc">Atos normativos internos</div>
+        </div>
+      </a>
+      <a href="https://www.comprasnet.ba.gov.br/content/legisla%C3%A7%C3%A3o-1" class="legis-card">
+        <div class="legis-card__num">05</div>
+        <div>
+          <div class="legis-card__nome">Regulamentos</div>
+          <div class="legis-card__desc">Licitação e Contratos</div>
+        </div>
+      </a>
+      <a href="https://www.comprasnet.ba.gov.br/content/legisla%C3%A7%C3%A3o-5" class="legis-card">
+        <div class="legis-card__num">06</div>
+        <div>
+          <div class="legis-card__nome">Legislação por Tema</div>
+          <div class="legis-card__desc">Catálogo, RP, Fornecedor…</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="linha-decor"></div>
+
+<!-- ── LINKS ÚTEIS ────────────────────────────────────── -->
+<section class="secao">
+  <div class="secao__inner">
+    <div class="secao__linha">
+      <div class="secao__linha-bar" style="background: var(--cinza-texto);"></div>
+      <h2 class="secao__titulo">Links Úteis</h2>
+    </div>
+
+    <div class="links-rapidos">
+      <a href="http://www.transparencia.ba.gov.br/" class="link-rapido">
+        <span class="link-rapido__icone">🔍</span> Portal da Transparência
+      </a>
+      <a href="http://www.portalseibahia.saeb.ba.gov.br/" class="link-rapido">
+        <span class="link-rapido__icone">📁</span> Portal SEI Bahia
+      </a>
+      <a href="http://www.saeb.ba.gov.br/" class="link-rapido">
+        <span class="link-rapido__icone">🏛️</span> SAEB
+      </a>
+      <a href="https://www.gov.br/compras/pt-br" class="link-rapido">
+        <span class="link-rapido__icone">🇧🇷</span> Comprasnet Federal
+      </a>
+      <a href="http://www.licitacoes-e.com.br" class="link-rapido">
+        <span class="link-rapido__icone">⚖️</span> Pregão Eletrônico
+      </a>
+      <a href="/content/espa%C3%A7o-dos-agentes-de-contrata%C3%A7%C3%A3o" class="link-rapido">
+        <span class="link-rapido__icone">👥</span> Espaço dos Agentes
+      </a>
+      <a href="http://www.portaldoservidor.ba.gov.br/cursos" class="link-rapido">
+        <span class="link-rapido__icone">🎓</span> Cursos EAD
+      </a>
+      <a href="/content/covid-19-apresenta%C3%A7%C3%A3o" class="link-rapido">
+        <span class="link-rapido__icone">📑</span> Procedimentos Auxiliares
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__grid">
+
+      <div class="footer__logo-area">
+        <div class="footer__logo">Comprasnet<span>.BA</span></div>
+        <div class="footer__desc">
+          Portal oficial de compras públicas do Estado da Bahia.<br/>
+          Administrado pela Secretaria da Administração — SAEB.
+        </div>
+        <div class="footer__endereco">
+          <strong>SAEB</strong> · 2ª Avenida, 200, CAB<br/>
+          CEP: 41.745-003 — Salvador, Bahia<br/>
+          (71) 3115-1608
+        </div>
+      </div>
+
+      <div>
+        <div class="footer__col-titulo">Compras</div>
+        <ul class="footer__links">
+          <li><a href="/inter/system/CompraEletronica/ComprasAtivasFormulario.asp">Compras Ativas</a></li>
+          <li><a href="/inter/system/CompraEletronica/ComprasemDisputaFormulario.asp">Compras em Disputa</a></li>
+          <li><a href="/inter/system/CompraEletronica/ResultadoFiltro.asp">Resultados</a></li>
+          <li><a href="/inter/system/Licitacao/FormularioConsultaEdital.asp">Editais</a></li>
+          <li><a href="/inter/system/compras/contratos.asp">Contratos</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer__col-titulo">Fornecedor</div>
+        <ul class="footer__links">
+          <li><a href="https://cadastrodefornecedores.saeb.ba.gov.br">CAF Digital</a></li>
+          <li><a href="/inter/system/Fornecedor/ConsultaSolicitacoes.asp">Consulta Solicitações</a></li>
+          <li><a href="/inter/system/Fornecedor/FormularioConsultaItem.asp">Fornecedor do Item</a></li>
+          <li><a href="/inter/system/Fornecedor/FornecedorComPenalidade.asp">Sancionados</a></li>
+          <li><a href="/content/fornecedor">Documentação</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer__col-titulo">Institucional</div>
+        <ul class="footer__links">
+          <li><a href="http://www.bahia.ba.gov.br">Portal do Estado</a></li>
+          <li><a href="http://www.transparencia.ba.gov.br/">Transparência</a></li>
+          <li><a href="http://www.ouvidoriageral.ba.gov.br">Ouvidoria Geral</a></li>
+          <li><a href="https://www.ba.gov.br/comunicacao/lei-de-acesso-a-informacao">Acesso à Informação</a></li>
+          <li><a href="/faq">FAQ</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      <span class="footer__copy">
+        © 2026 Comprasnet.BA · SAEB — Secretaria da Administração do Estado da Bahia.
+        Todos os direitos reservados.
+      </span>
+      <a href="http://www.bahia.ba.gov.br/">
+        <img class="footer__brasao"
+             src="https://comprasnet.ba.gov.br/sites/default/files/brasao-estado.png"
+             alt="Brasão do Estado da Bahia"
+             onerror="this.style.display='none'"/>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const botaoTema = document.getElementById('btn-tema');
+
+  function lerTemaSalvo() {
+    try {
+      return window.localStorage ? window.localStorage.getItem('comprasnet-tema') : null;
+    } catch (erro) {
+      return null;
+    }
+  }
+
+  function salvarTema(tema) {
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem('comprasnet-tema', tema);
+      }
+    } catch (erro) {
+      return false;
+    }
+    return true;
+  }
+
+  function aplicarTemaEscuro(ativo) {
+    document.body.classList.toggle('tema-escuro', ativo);
+    if (botaoTema) {
+      botaoTema.textContent = ativo ? 'Modo claro' : 'Modo noturno';
+      botaoTema.setAttribute('aria-pressed', String(ativo));
+      botaoTema.title = ativo ? 'Alternar para modo claro' : 'Alternar para modo noturno';
+    }
+    salvarTema(ativo ? 'escuro' : 'claro');
+  }
+
+  const temaSalvo = lerTemaSalvo();
+  if (temaSalvo === 'escuro') {
+    aplicarTemaEscuro(true);
+  }
+
+  if (botaoTema) {
+    botaoTema.addEventListener('click', () => {
+      aplicarTemaEscuro(!document.body.classList.contains('tema-escuro'));
+    });
+  }
+
+  function atualizarRelogio() {
+    const agora = new Date();
+    const f = n => n.toString().padStart(2,'0');
+    const texto = `${f(agora.getDate())}/${f(agora.getMonth()+1)}/${agora.getFullYear()} ${f(agora.getHours())}:${f(agora.getMinutes())}:${f(agora.getSeconds())}`;
+    const el = document.getElementById('relogio-topo');
+    if (el) el.textContent = texto;
+  }
+  atualizarRelogio();
+  setInterval(atualizarRelogio, 1000);
+</script>
+
+</body>
+</html>
